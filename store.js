@@ -15,8 +15,8 @@
   ];
   // Additional bundled pixel pets. Original starter IDs remain unchanged for old songs.
   const defaultPets = [
-    {id:'hamster',name:'Hamster',kind:'Hamster',role:'A tiny bright pulse',asset:'hamster',color:'#c99467',light:'#f4d1a7',dark:'#815a4d',wave:'triangle',base:659.25,emoji:'✿'},
-    {id:'sea-otter',name:'Sea Otter',kind:'Otter',role:'A gentle rolling note',asset:'sea-otter',color:'#aa8068',light:'#e8bd9d',dark:'#634b53',wave:'sine',base:392,emoji:'≈'}
+    {id:'hamster',name:'Hamster',kind:'Hamster',role:'A tiny bright pulse',asset:'hamster',sampleFile:'hamster-voice.MP3',color:'#c99467',light:'#f4d1a7',dark:'#815a4d',wave:'triangle',base:659.25,emoji:'✿'},
+    {id:'sea-otter',name:'Sea Otter',kind:'Otter',role:'A gentle rolling note',asset:'sea-otter',sampleFile:'seaotter-voice.MP3',color:'#aa8068',light:'#e8bd9d',dark:'#634b53',wave:'sine',base:392,emoji:'≈'}
 
   ];
   // A first-listen trio. Each pet has its own editable track and sound source.
