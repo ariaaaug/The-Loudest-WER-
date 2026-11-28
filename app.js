@@ -304,7 +304,7 @@ petDragSurface.addEventListener('pointerdown',e=>{
   drag.ready=true;el.classList.add('drag-ready');
   $('#stageState').textContent='● Drag to move · release to place';
  },320);
- petDragSurface.setPointerCapture(e.pointerId);
+ el.setPointerCapture(e.pointerId);
 });
 petDragSurface.addEventListener('pointermove',e=>{
  if(!activeDrag||e.pointerId!==activeDrag.pointerId)return;
@@ -326,7 +326,7 @@ function finishPetDrag(e){
  if(!activeDrag||e.pointerId!==activeDrag.pointerId)return;
  const d=activeDrag;activeDrag=null;clearTimeout(d.holdTimer);
  d.el.classList.remove('dragging','drag-ready');
- if(petDragSurface.hasPointerCapture(e.pointerId))petDragSurface.releasePointerCapture(e.pointerId);
+ if(d.el.hasPointerCapture(e.pointerId))d.el.releasePointerCapture(e.pointerId);
  if(e.type==='pointercancel'){d.el.style.left=d.originalX;d.el.style.top=d.originalY;}
  else if(d.moved){savePetPlacement(d.id,parseFloat(d.el.style.left),parseFloat(d.el.style.top));scheduleDraftSave();}
  if(d.moved||d.ready||d.cancelled){suppressedPetClick=d.id;setTimeout(()=>suppressedPetClick=null,350);}

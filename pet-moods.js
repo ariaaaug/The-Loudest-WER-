@@ -3,7 +3,7 @@
  if(new URLSearchParams(location.search).get('collectionPlayer')==='1')return;
  const assets={cat:'gray-cat','ghost-cat':'dachshund','bat-cat':'samoyed',hamster:'hamster','sea-otter':'sea-otter'};
  const moods=['gentle','normal','exciting'],cache=new Map(),hits=new Map();
- let manifest={},panelKey='',lastFrame=-1,previouslyPlaying=false;
+ let manifest={},panelKey='',previewStart=0,lastFrame=-1,previouslyPlaying=false;
  const ready=fetch('assets/pets/moods/manifest.json').then(r=>{if(!r.ok)throw Error('Actions unavailable');return r.json()}).then(data=>manifest=data).catch(()=>{});
  function mood(p,offset=0){return moods.includes(p.emotion)?p.emotion:(p.pitch||0)+offset<=-3?'gentle':(p.pitch||0)+offset>=3||(p.strength??70)>=85?'exciting':'normal'}
  function key(p,choice=mood(p)){return `${assets[p.id]||p.asset}-${choice}`}
@@ -14,8 +14,8 @@
   const pet=pets.find(p=>p.id===selected);if(!pet)return;
   panel.hidden=!assets[pet.id]||positioning;
   const next=`${pet.id}:${pet.emotion||'auto'}:${mood(pet)}`;
-  if(next!==panelKey){panelKey=next;panel.innerHTML=`<span class="mood-heading">Expression</span>${moods.map(choice=>`<button type="button" data-mood="${choice}" aria-pressed="${pet.emotion===choice}" aria-label="${html(pet.name)} · ${choice} expression"><canvas width="80" height="80" data-thumb="${choice}"></canvas><span>${choice==='exciting'?'Excited':choice[0].toUpperCase()+choice.slice(1)}</span></button>`).join('')}<button type="button" class="mood-auto" data-mood="auto" aria-pressed="${!pet.emotion||pet.emotion==='auto'}">Auto · pitch</button>`;}
-  for(const el of panel.querySelectorAll('[data-thumb]')){const item=resource(pet,el.dataset.thumb);if(item?.image.complete&&item.image.naturalWidth){const c=el.getContext('2d');c.clearRect(0,0,80,80);c.imageSmoothingEnabled=false;c.drawImage(item.image,2*256,2*256,256,256,0,0,80,80)}}
+  if(next!==panelKey){panelKey=next;previewStart=performance.now();panel.innerHTML=`<span class="mood-heading">${html(pet.name)} · Expression</span>${moods.map(choice=>`<button type="button" data-mood="${choice}" aria-pressed="${pet.emotion===choice}" aria-label="${html(pet.name)} · ${choice} expression"><canvas width="80" height="80" data-thumb="${choice}"></canvas><span>${choice==='exciting'?'Excited':choice[0].toUpperCase()+choice.slice(1)}</span></button>`).join('')}<button type="button" class="mood-auto" data-mood="auto" aria-pressed="${!pet.emotion||pet.emotion==='auto'}">Auto · pitch</button>`;}
+  for(const el of panel.querySelectorAll('[data-thumb]')){const item=resource(pet,el.dataset.thumb);if(item?.image.complete&&item.image.naturalWidth){const c=el.getContext('2d');c.clearRect(0,0,80,80);c.imageSmoothingEnabled=false;const frame=matchMedia('(prefers-reduced-motion:reduce)').matches?Math.min(18,item.frames-1):Math.floor((performance.now()-previewStart)*item.fps/1000)%item.frames;c.drawImage(item.image,frame%8*256,Math.floor(frame/8)*256,256,256,0,0,80,80)}}
  }
  panel.addEventListener('pointerdown',e=>e.stopPropagation());
  panel.addEventListener('click',e=>{const button=e.target.closest('[data-mood]');if(!button)return;const p=pets.find(p=>p.id===selected);p.emotion=button.dataset.mood;hits.set(p.id,performance.now());panelKey='';refresh();scheduleDraftSave();});

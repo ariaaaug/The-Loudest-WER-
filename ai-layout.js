@@ -36,7 +36,7 @@
  const demos=[
   {...starters[0],file:'preview-gray-cat.wav',scene:'stage-neon-night.png'},
   {...starters[1],file:'preview-dachshund.wav',scene:'stage-sunny-park.png'},
-  {name:'White Cat',asset:'white-cat-christmas',file:'preview-white-cat.wav',scene:'stage-seaside.png'},
+  {...starters[2],scene:'stage-seaside.png'},
   {name:'Bunny synth',asset:'bunny',file:'bunny-call.wav',scene:'stage-sunny-park.png'}
  ];
  const examples=[...demos,...starters];
