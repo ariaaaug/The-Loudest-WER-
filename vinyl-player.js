@@ -40,7 +40,7 @@
   state();if(wantPlay)play();
  });
  audio.addEventListener('loadedmetadata',()=>{q('#vinylSeek').disabled=false;q('#vinylDuration').textContent=time(audio.duration)});
- for(const name of ['play','pause','ended'])audio.addEventListener(name,()=>{state();if(name==='pause'&&!audio.ended&&url)q('#vinylStatus').textContent='Paused · press Play to continue.';if(name==='ended'){q('#vinylStatus').textContent='One lovely little performance. Play it again?';q('#petNotes').replaceChildren()}});
+ for(const name of ['play','pause','ended'])audio.addEventListener(name,()=>{state();if(name==='pause'&&audio.paused)q('#petNotes').replaceChildren();if(name==='pause'&&audio.paused&&!audio.ended&&audio.currentTime>0)q('#vinylStatus').textContent='Paused · press Play to continue.';if(name==='ended'){q('#vinylStatus').textContent='One lovely little performance. Play it again?';q('#petNotes').replaceChildren()}});
  audio.addEventListener('error',()=>{if(audio.getAttribute('src')){q('#vinylStatus').textContent='Audio could not play. Open this song in Studio to try again.';q('#vinylPlay').disabled=true;state()}});
  q('#vinylPlay').addEventListener('click',()=>audio.paused?play():audio.pause());
  q('#barPlay').addEventListener('click',()=>q('#vinylPlay').click());
@@ -51,12 +51,22 @@
  q('#songCollection').addEventListener('click',e=>{const button=e.target.closest('[data-play]');if(button)choose(button.dataset.play,true)});
  function refresh(){songs=WERStore.getCollectionTracks();player.classList.toggle('empty',!songs.length);if(!songs.length){clear();song=null;request++;return}if(!song||!songs.some(s=>s.id===song.id))choose(songs[0].id);else document.querySelectorAll('[data-play]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.play===song.id)))}
  window.addEventListener('wer-collection-changed',refresh);
- function pop(p,index){const el=document.createElement('span');el.className='pet-note';el.style.left=`${27+index*10%40}%`;el.style.setProperty('--drift',`${(index%2?1:-1)*(35+index*13)}px`);el.append(image(p));q('#petNotes').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});setTimeout(()=>el.remove(),3200)}
+ const examplePets=[...WERStore.starters,...WERStore.defaultPets];
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ function pop(p){
+  if(reducedMotion.matches)return;
+  const el=document.createElement('span');el.className='pet-note';el.style.left=`${34+Math.random()*31}%`;el.style.setProperty('--drift',`${Math.random()*54-27}px`);el.append(image(p));q('#petNotes').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});setTimeout(()=>el.remove(),3200)}
  function animate(){
   if(song&&Number.isFinite(audio.duration)){
    const progress=audio.currentTime/audio.duration;q('#vinylSeek').value=String(progress*100);q('#vinylTime').textContent=time(audio.currentTime);deck.style.setProperty('--arm-progress',String(progress*7)+'deg');
-   if(!song.recording&&!audio.paused){const bpm=song.tempo||92,absolute=Math.floor(Math.max(0,audio.currentTime-.04)*bpm/60),count=(song.meter==='3/4'?12:16)*(song.songLength||1),step=absolute%count,cycle=Math.floor(absolute/count);
-    if(absolute!==lastBeat){lastBeat=absolute;song.pets.forEach((p,index)=>{const period=count/(p.clipRepeats||1),on=(p.steps||[]).includes(step%period),limit={once:1,twice:2,four:4}[p.repeat];if(absolute<count&&!p.muted&&(song.aiSong||on)&&(!limit||cycle<limit)&&(p.repeat!=='alternate'||cycle%2===0))pop(p,index)})}
+   if(song.recording&&!audio.paused){
+    const pulse=Math.floor(audio.currentTime/1.15);
+    if(pulse!==lastBeat){
+     lastBeat=pulse;
+     pop(examplePets[Math.floor(Math.random()*examplePets.length)]);
+    }
+   }else if(!audio.paused){const bpm=song.tempo||92,absolute=Math.floor(Math.max(0,audio.currentTime-.04)*bpm/60),count=(song.meter==='3/4'?12:16)*(song.songLength||1),step=absolute%count,cycle=Math.floor(absolute/count);
+    if(absolute!==lastBeat){lastBeat=absolute;song.pets.forEach(p=>{const period=count/(p.clipRepeats||1),on=(p.steps||[]).includes(step%period),limit={once:1,twice:2,four:4}[p.repeat];if(absolute<count&&!p.muted&&(song.aiSong||on)&&(!limit||cycle<limit)&&(p.repeat!=='alternate'||cycle%2===0))pop(p)})}
    }
   }frame=requestAnimationFrame(animate);
  }
