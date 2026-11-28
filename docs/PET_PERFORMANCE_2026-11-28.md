@@ -92,3 +92,8 @@ the seek slider and pet notes, pause removes the playing class. Frontend syntax
 and Worker asset build checks pass. This follow-up is local, not published.
 
 ![Integrated sketch layout](previews/vinyl-player-wide.jpg)
+
+### Record label and custom voice editor
+Tap the pink WER! label to play or pause. Save WAV in Collection downloads the prepared mix. In My Pets, upload a photo and adjust zoom, palette and pixel detail. Record or upload audio, inspect its waveform, and set the start and end of an excerpt up to eight seconds. Saving the pet keeps just the chosen excerpt. Select its card to listen or download later.
+
+Browser check with the project's sea otter MP3: trimming 2.00–2.75 seconds produced 18,000 non-silent mono PCM frames at 24 kHz. The pet card offered the named WAV and reopening the pet retained the same clip. Physical microphone capture and saving to a phone's Files app require device testing.

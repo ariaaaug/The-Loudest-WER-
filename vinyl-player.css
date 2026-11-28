@@ -7,7 +7,6 @@
 .vinyl-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#17111f 0 2px,#302638 3px,#120e19 4px,#1e1726 6px);border:3px solid #bba3c0;box-shadow:inset 0 0 0 6px #17111f,inset 0 0 0 10px #79617e77;animation:record-spin 12s linear infinite;animation-play-state:paused}
 .vinyl-disc:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 18deg,transparent,#c7a8da22 30deg,transparent 58deg,transparent 160deg,#e8c2ee22 195deg,transparent 230deg)}
 .is-playing .vinyl-disc{animation-play-state:running}
-.vinyl-label{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(at 25% 15%,#efafdc,#cb76b4 60%,#984c95);border:6px solid #f1b9de;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;box-shadow:0 0 0 4px #2d1a3b;color:#482647;text-align:center}.vinyl-label span{font-size:clamp(28px,5vw,65px);font-weight:800;letter-spacing:.02em}.vinyl-label small{font:10px monospace;letter-spacing:.1em}.vinyl-label i{width:17px;height:17px;border-radius:50%;background:linear-gradient(120deg,#f7dfef,#81578b);border:3px solid #dab0da;box-shadow:3px 4px 7px #3c1e4b88}
 .tonearm{position:absolute;left:91%;top:38%;width:14px;height:58%;transform-origin:7px 7px;transform:rotate(28deg);transition:transform .8s ease;z-index:3;filter:drop-shadow(5px 7px 4px #1c102e88)}
 .turntable.is-playing .tonearm{transform:rotate(calc(46deg + var(--arm-progress,0deg)))}
 .arm-pivot{position:absolute;left:-21px;top:-20px;width:56px;height:56px;background:radial-gradient(circle at 40% 35%,#f1d3e8 0 14%,#8b5b99 16% 32%,#c8a0ce 34% 54%,#734783 56% 65%,#c59acb 67%);border:2px solid #d7b4db;border-radius:50%;z-index:2}.arm-shaft{position:absolute;left:0;top:12px;width:14px;height:85%;border-radius:10px;background:linear-gradient(90deg,#7b528a,#e3c7e8 36%,#b18abf 55%,#70467d);border:1px solid #c8a5d5}.arm-head{position:absolute;bottom:0;left:-12px;height:55px;width:38px;border-radius:9px;background:linear-gradient(100deg,#b67bbc,#edb9df);border:3px solid #d5a2d5;box-shadow:inset 0 -6px #69406e;display:grid;place-items:center;color:#ffe8c5;font-size:23px}
@@ -22,3 +21,13 @@
 @media(prefers-reduced-motion:reduce){.vinyl-disc{animation:none}.pet-note{animation:none;display:none}.tonearm{transition:none}}
 /* Keep the song display as compact as the approved sketch. */
 .record-details .eyebrow,.record-details .vinyl-performers{display:none}
+
+/* Keep the interactive label upright as the grooves rotate beneath it. */
+.vinyl-platter{pointer-events:none;top:76%;transform-origin:center;transform:translateY(-50%) scaleY(.73)}
+.collection-page #vinylPlay{pointer-events:auto;position:absolute;inset:33%;display:grid;align-content:center;justify-items:center;gap:5px;border-radius:50%!important;padding:0;border:4px solid #efb7db;background:linear-gradient(135deg,#f4beda,#c883b7 70%,#b06ba6);color:#44233c;box-shadow:0 0 0 4px #39263c;font-size:clamp(24px,3vw,44px)}
+#vinylPlay::before{content:"WER!";font:bold clamp(18px,3.5vw,46px)/1 system-ui;letter-spacing:.04em}
+#vinylPlay:disabled{opacity:.72}
+.tonearm,.deck-bottom{pointer-events:none}
+.record-details .vinyl-edit{padding:8px 4px;margin-right:6px;font-size:12px}
+.record-details a[hidden]{display:none}
+@media(max-width:780px){.vinyl-platter{top:77%;transform:translateY(-50%) scaleY(.8)}.vinyl-player{min-height:580px}}

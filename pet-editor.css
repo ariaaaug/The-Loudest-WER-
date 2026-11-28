@@ -1,0 +1,12 @@
+.voice-entry [hidden],.pet-card-actions [hidden]{display:none!important}
+.voice-entry audio,.pet-card-actions audio{display:block;width:100%;min-width:0;max-width:100%}
+#clipTools{display:grid;gap:10px;padding:14px;background:#251b30;border:1px solid #755784;border-radius:12px}
+#clipTools strong,.pet-card-actions small{overflow-wrap:anywhere;color:#ffdfac}
+#clipTools label{display:grid;grid-template-columns:1fr auto;gap:4px}
+#clipTools input{grid-column:1/-1;width:100%;accent-color:#e9a2d1}
+#clipTools output{font-variant-numeric:tabular-nums}
+.pet-card-actions .saved-voice{flex:1 0 100%;min-width:0;display:grid;gap:6px}
+.voice-entry a,.saved-voice a{justify-self:start;color:#ffdfac}
+.voice-wave{position:relative;border-radius:6px;overflow:hidden;background:#191223}
+.voice-wave canvas{display:block;width:100%;height:44px}
+.voice-wave i{position:absolute;inset-block:0;background:#ffd58022;border-inline:2px solid #ffd580}

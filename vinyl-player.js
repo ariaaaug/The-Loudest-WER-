@@ -8,7 +8,7 @@
  const time=s=>`${Math.floor((s||0)/60)}:${String(Math.floor((s||0)%60)).padStart(2,'0')}`;
  function image(p){const img=document.createElement('img');img.alt=p.name||'Pet';img.src=p.image||`assets/pets/${p.asset||assets[p.id]||p.id}.png`;img.onerror=()=>{img.remove()};return img}
  function state(){const on=!audio.paused&&!audio.ended;deck.classList.toggle('is-playing',on);deck.classList.toggle('has-record',!!song);q('#vinylPlay').innerHTML=`<span aria-hidden="true">${on?'Ⅱ':'▶'}</span><span class="sr-only">${on?'Pause record':'Play record'}</span>`;q('#vinylPlay').setAttribute('aria-label',on?'Pause record':'Play record');q('#vinylPlay').setAttribute('aria-pressed',String(on));}
- function clear(){clearTimeout(loadTimer);audio.pause();audio.removeAttribute('src');audio.load();if(url)URL.revokeObjectURL(url);url='';q('#petNotes').replaceChildren();lastBeat=-1;state()}
+ function clear(){q("#vinylDownload").hidden=true;q("#vinylDownload").removeAttribute("href");clearTimeout(loadTimer);audio.pause();audio.removeAttribute('src');audio.load();if(url)URL.revokeObjectURL(url);url='';q('#petNotes').replaceChildren();lastBeat=-1;state()}
  function requestAudio(){if(ready&&song)engine.contentWindow.postMessage({type:'wer-render-song',song:song.id,request},location.origin)}
  function choose(id,autoplay=false){
   const next=songs.find(s=>s.id===id);if(!next)return;
@@ -30,7 +30,7 @@
   loading=false;clearTimeout(loadTimer);
   if(event.data.error){q('#vinylStatus').textContent=event.data.error;return}
   if(!(event.data.blob instanceof Blob)){q('#vinylStatus').textContent='Could not read this performance. Reopen it in Studio.';return}
-  url=URL.createObjectURL(event.data.blob);audio.src=url;audio.load();q('#vinylPlay').disabled=false;q('#vinylStatus').textContent='Ready — play your saved pet band.';
+  url=URL.createObjectURL(event.data.blob);audio.src=url;const download=q("#vinylDownload");download.href=url;download.download=(song.name||"Pet band")+".wav";download.hidden=false;audio.load();q('#vinylPlay').disabled=false;q('#vinylStatus').textContent='Ready — play your saved pet band.';
   if(wantPlay)play();
  });
  audio.addEventListener('loadedmetadata',()=>{q('#vinylSeek').disabled=false;q('#vinylDuration').textContent=time(audio.duration)});
