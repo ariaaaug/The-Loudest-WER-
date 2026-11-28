@@ -7,7 +7,7 @@
  const assets={cat:'gray-cat','ghost-cat':'dachshund','bat-cat':'samoyed',hamster:'hamster','sea-otter':'sea-otter'};
  const time=s=>`${Math.floor((s||0)/60)}:${String(Math.floor((s||0)%60)).padStart(2,'0')}`;
  function image(p){const img=document.createElement('img');img.alt=p.name||'Pet';img.src=p.image||`assets/pets/${p.asset||assets[p.id]||p.id}.png`;img.onerror=()=>{img.remove()};return img}
- function state(){const on=!audio.paused&&!audio.ended;deck.classList.toggle('is-playing',on);deck.classList.toggle('has-record',!!song);q('#vinylPlay').textContent=on?'Ⅱ Pause record':'▶ Play record';q('#vinylPlay').setAttribute('aria-pressed',String(on));}
+ function state(){const on=!audio.paused&&!audio.ended;deck.classList.toggle('is-playing',on);deck.classList.toggle('has-record',!!song);q('#vinylPlay').innerHTML=`<span aria-hidden="true">${on?'Ⅱ':'▶'}</span><span class="sr-only">${on?'Pause record':'Play record'}</span>`;q('#vinylPlay').setAttribute('aria-label',on?'Pause record':'Play record');q('#vinylPlay').setAttribute('aria-pressed',String(on));}
  function clear(){clearTimeout(loadTimer);audio.pause();audio.removeAttribute('src');audio.load();if(url)URL.revokeObjectURL(url);url='';q('#petNotes').replaceChildren();lastBeat=-1;state()}
  function requestAudio(){if(ready&&song)engine.contentWindow.postMessage({type:'wer-render-song',song:song.id,request},location.origin)}
  function choose(id,autoplay=false){
@@ -34,7 +34,7 @@
   if(wantPlay)play();
  });
  audio.addEventListener('loadedmetadata',()=>{q('#vinylSeek').disabled=false;q('#vinylDuration').textContent=time(audio.duration)});
- for(const name of ['play','pause','ended'])audio.addEventListener(name,()=>{state();if(name==='ended'){q('#vinylStatus').textContent='One lovely little performance. Play it again?';q('#petNotes').replaceChildren()}});
+ for(const name of ['play','pause','ended'])audio.addEventListener(name,()=>{state();if(name==='pause'&&!audio.ended&&url)q('#vinylStatus').textContent='Paused · press Play to continue.';if(name==='ended'){q('#vinylStatus').textContent='One lovely little performance. Play it again?';q('#petNotes').replaceChildren()}});
  audio.addEventListener('error',()=>{if(url){q('#vinylStatus').textContent='Audio could not play. Open this song in Studio to try again.';q('#vinylPlay').disabled=true}});
  q('#vinylPlay').addEventListener('click',()=>audio.paused?play():audio.pause());
  q('#vinylSeek').addEventListener('input',e=>{if(Number.isFinite(audio.duration)){audio.currentTime=Number(e.target.value)/100*audio.duration;lastBeat=-1;q('#petNotes').replaceChildren()}});
@@ -44,7 +44,7 @@
  q('#songCollection').addEventListener('click',e=>{const button=e.target.closest('[data-play]');if(button)choose(button.dataset.play,true)});
  function refresh(){songs=WERStore.getSongs();if(!songs.length){clear();song=null;request++;player.hidden=true;return}if(!song||!songs.some(s=>s.id===song.id))choose(songs[0].id)}
  window.addEventListener('wer-collection-changed',refresh);
- function pop(p,index){const el=document.createElement('span');el.className='pet-note';el.style.left=`${27+index*10%40}%`;el.style.setProperty('--drift',`${(index%2?1:-1)*(35+index*13)}px`);el.append(image(p));q('#petNotes').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});setTimeout(()=>el.remove(),2400)}
+ function pop(p,index){const el=document.createElement('span');el.className='pet-note';el.style.left=`${27+index*10%40}%`;el.style.setProperty('--drift',`${(index%2?1:-1)*(35+index*13)}px`);el.append(image(p));q('#petNotes').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});setTimeout(()=>el.remove(),3200)}
  function animate(){
   if(song&&Number.isFinite(audio.duration)){
    const progress=audio.currentTime/audio.duration;q('#vinylSeek').value=String(progress*100);q('#vinylTime').textContent=time(audio.currentTime);deck.style.setProperty('--arm-progress',String(progress*7)+'deg');

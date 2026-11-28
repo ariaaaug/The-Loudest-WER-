@@ -76,3 +76,19 @@ These are not promised to have identical tail duration. This change does not
 implement teacher PR #8's audio-clock scheduling redesign.
 
 ![Collection vinyl player](previews/vinyl-player.jpg)
+
+## Approved sketch layout follow-up
+
+Collection now uses one integrated turntable panel: transport at upper left,
+a compact song/seek/volume display at upper right, a large elliptical record
+cropped at the bottom and a diagonal tonearm. Rotation is inside an ellipse
+wrapper so the record does not change shape while spinning. Existing pet PNGs
+continue to pop on the saved arrangement's beats. Playback rendering and API
+code are unchanged. Pause feedback now explicitly says Paused.
+
+Verified in the actual 794px-wide browser: document scroll width equals viewport
+width (794px), panel width 683px, song switching updates title, playback updates
+the seek slider and pet notes, pause removes the playing class. Frontend syntax
+and Worker asset build checks pass. This follow-up is local, not published.
+
+![Integrated sketch layout](previews/vinyl-player-wide.jpg)
