@@ -53,7 +53,7 @@
  render=function(){renderBefore();refreshSimple()};
  const composerBefore=renderComposer;
  renderComposer=function(){composerBefore();refreshSimple()};
- function refreshSimple(){updateLoopLabel();if(q('#listenTogether'))q('#listenTogether').textContent=playing?'Pause the band':'Play together';q('#melodyTitle').textContent='Melody · '+q('#petName').textContent;q('#patternHint').textContent=hints[composerMode];q('#solfegePanel').hidden=composerMode!=='melody';}
+ function refreshSimple(){updateLoopLabel();if(q('#listenTogether'))q('#listenTogether').textContent=playing?'Pause the band':'Play together';q('#melodyTitle').textContent='Melody · '+q('#petName').textContent;q('#patternHint').textContent=hints[composerMode];q('#solfegePanel').hidden=true;}
  q('#voiceUpload').addEventListener('change',()=>{clipDetails.open=true});
  q('#sourceRecord').addEventListener('click',()=>{clipDetails.open=true});
  q('#melodyTitle').textContent='Pet melody';
