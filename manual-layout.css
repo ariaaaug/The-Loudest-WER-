@@ -40,3 +40,8 @@
 .studio-page[data-studio-view="manual"] .melody-grid{min-width:460px}.studio-page[data-studio-view="manual"] .melody-scroller{overflow:auto;max-width:100%}
 @media(max-width:1100px){.studio-page[data-studio-view="manual"] .left-column{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:18px;gap:18px}.studio-page[data-studio-view="manual"] .manual-stage-dock .titlebar{flex-wrap:wrap;gap:8px}.studio-page[data-studio-view="manual"] .creation-steps{flex-direction:column;gap:9px}}
 @media(max-width:800px){.studio-page[data-studio-view="manual"] #manualStudioHeader{flex-direction:column;align-items:stretch;gap:12px}.studio-page[data-studio-view="manual"] .left-column{grid-template-columns:minmax(0,1fr);padding:16px}.studio-page[data-studio-view="manual"] .pet-mixer{grid-column:1;grid-row:auto}.studio-page[data-studio-view="manual"] .manual-stage-dock .stage{aspect-ratio:1.7;min-height:0}.studio-page[data-studio-view="manual"] .pet-mixer-body{padding:16px}.studio-page[data-studio-view="manual"] .creation-steps{flex-direction:row;flex-wrap:wrap}}
+
+/* The stage leads directly into playback and saving. */
+.studio-page[data-studio-view="manual"] .manual-stage-dock .scene-rail {
+  display: none !important;
+}
