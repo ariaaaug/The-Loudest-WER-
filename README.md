@@ -249,3 +249,5 @@ AI 生成声音的效果取决于参考音频质量、模型能力及具体生�
 ### Pet actions and Collection playback / 宠物动作与唱片播放
 
 See [28 November implementation and test notes](docs/PET_PERFORMANCE_2026-11-28.md) for original pet calls, saved expressions, the vinyl player and verified export checks.
+
+Use **中文** or **English** in the navigation to switch the interface language. Your browser remembers the choice across pages.

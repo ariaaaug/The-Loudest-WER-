@@ -9,7 +9,7 @@
  function key(p,choice=mood(p)){return `${assets[p.id]||p.asset}-${choice}`}
  function resource(p,choice){const k=key(p,choice);if(!manifest[k])return null;if(!cache.has(k)){const image=new Image();image.src=`assets/pets/moods/${k}.webp`;cache.set(k,{image,...manifest[k]})}return cache.get(k)}
  function draw(ctx,p,b,t=0){const item=resource(p);if(!item?.image.complete||!item.image.naturalWidth)return false;const index=Math.floor(Math.max(0,t)*item.fps)%item.frames;ctx.imageSmoothingEnabled=false;ctx.drawImage(item.image,index%8*256,Math.floor(index/8)*256,256,256,b.x,b.y,b.w,b.h);return true}
- const panel=document.createElement('aside');panel.className='pet-mood-picker';panel.setAttribute('aria-label','Pet expression');panel.hidden=true;document.querySelector('#stage').append(panel);
+ const panel=document.createElement('aside');panel.className='pet-mood-picker';panel.setAttribute('aria-label','Pet expression');panel.hidden=true;document.querySelector('#stage').after(panel);
  function refresh(){
   const pet=pets.find(p=>p.id===selected);if(!pet)return;
   panel.hidden=!assets[pet.id]||positioning;
