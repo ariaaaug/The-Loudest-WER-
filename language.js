@@ -15,6 +15,25 @@
     if (Object.hasOwn(dictionaries, stored)) language = stored;
   } catch {}
 
+  function refreshLinks(root) {
+    const links = root.querySelectorAll?.('a[href]') || [];
+    for (const link of links) {
+      const url = new URL(link.getAttribute('href'), location.href);
+      if (url.origin !== location.origin || !/\/(index|studio|pets|collection|gallery)\.html$/.test(url.pathname)) continue;
+      if (url.searchParams.get('ui') === 'trilingual-v4') continue;
+      url.searchParams.set('ui', 'trilingual-v4');
+      link.setAttribute('href', url.pathname + url.search + url.hash);
+    }
+  }
+  refreshLinks(document);
+  window.addEventListener('pageshow', () => {
+    try {
+      const stored = localStorage.getItem(key);
+      language = Object.hasOwn(dictionaries, stored) ? stored : 'en';
+    } catch {}
+    apply();
+  });
+
   function phrase(source) {
     const words = dictionaries[language];
     if (words.has(source)) return words.get(source);
@@ -71,6 +90,9 @@
   });
   apply();
   const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'childList') refreshLinks(record.target);
+    }
     if (language === 'en') return;
     for (const record of records) {
       if (record.type === 'childList') record.addedNodes.forEach(visit);
