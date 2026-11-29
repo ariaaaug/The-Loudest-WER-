@@ -245,3 +245,11 @@ AI 生成声音的效果取决于参考音频质量、模型能力及具体生�
 | 动态角色与演奏状态联动 | 需要结合最终素材和播放逻辑测试 | 后续完善 |
 
 总结：ElevenLabs 为项目提供了 AI 声音生成的技术基础。建议保留 AI 声音功能，同时保留宠物原始声音作为个性化参考，使宠物声音既能参与音乐编排，也能尽可能维持角色自身的辨识度。
+
+### Pet actions and Collection playback / 宠物动作与唱片播放
+
+See [28 November implementation and test notes](docs/PET_PERFORMANCE_2026-11-28.md) for original pet calls, saved expressions, the vinyl player and verified export checks.
+
+Use **English**, **繁體**, or **简体** beside the WER! logo to switch the interface language. Your browser remembers the choice across pages.
+
+Manual Compose includes My Pets thumbnails above the mixer. Click to add an owned pet to the stage, or select it if already present. New pets saved in another tab appear automatically. The stage supports six performers.

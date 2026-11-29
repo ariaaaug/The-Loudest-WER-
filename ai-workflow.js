@@ -3,22 +3,13 @@
  const q=s=>document.querySelector(s),body=q('.ai-creation-body');
  q('#aiTitle').nextElementSibling.textContent='Choose your pixel performers, give them a voice, then listen to the whole stage together.';
  q('.ai-steps').innerHTML='<li><b>01</b><span>Choose pets & voices</span></li><li><b>02</b><span>Create music</span></li><li><b>03</b><span>Listen & save</span></li>';
- const demo=document.createElement('section');demo.className='ai-example';demo.innerHTML='<div><h2>Hear a little pet choir</h2><p>Jingle Bells · Gray Cat, Dachshund & Samoyed</p></div><button type="button" class="soft" id="aiExamplePlay">▶ Listen to example</button><small>Separate from your current composition.</small>';
+ const demo=document.createElement('section');demo.className='ai-example';
+ demo.innerHTML='<h2>Listen to an example</h2><select aria-label="Example recording"></select><audio controls preload="none" aria-label="Example player"></audio>';
+ const demoSelect=demo.querySelector('select'),demoAudio=demo.querySelector('audio');
+ for(const example of WERStore.examples)demoSelect.add(new Option(example.name,example.recording));
+ demoAudio.src=demoSelect.value;
+ demoSelect.onchange=()=>{demoAudio.src=demoSelect.value;demoAudio.play().catch(()=>notify('Press Play to hear this example.'))};
  q('.ai-steps').before(demo);
- let demoContext,demoNodes=[];
- q('#aiExamplePlay').onclick=async()=>{
-  if(demoContext){await demoContext.close();demoContext=null;demoNodes=[];q('#aiExamplePlay').textContent='▶ Listen to example';return}
-  try{
-   const ctx=new(window.AudioContext||window.webkitAudioContext)();demoContext=ctx;await ctx.resume();
-   q('#aiExamplePlay').textContent='■ Stop example';
-   const files=['starter-cat.mp3','starter-dachshund.mp3','starter-samoyed.mp3'];
-   const buffers=await Promise.all(files.map(async f=>ctx.decodeAudioData(await(await fetch('assets/sounds/'+f)).arrayBuffer())));
-   if(demoContext!==ctx)return;
-   const notes=[4,4,4,null,4,4,4,null,4,7,0,2,4],start=ctx.currentTime+.1;
-   buffers.forEach((buffer,i)=>notes.forEach((note,n)=>{if(note===null)return;const source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=buffer;source.playbackRate.value=2**((note+(i===1?-12:i===2?12:0))/12);gain.gain.value=i===0?.28:.12;source.connect(gain).connect(ctx.destination);source.start(start+n*.38,0,Math.min(buffer.duration,.32));demoNodes.push(source)}));
-   setTimeout(()=>{if(demoContext===ctx)q('#aiExamplePlay').click()},6500);
-  }catch{if(demoContext)await demoContext.close();demoContext=null;q('#aiExamplePlay').textContent='▶ Listen to example';notify('Example could not play. Please try again.')}
- };
  const headings=body.querySelectorAll('.ai-step-heading');headings[0].innerHTML='<span>01</span> Choose pets & voices';headings[1].innerHTML='<span>02</span> Create music';headings[2].innerHTML='<span>03</span> Listen & save';
  const petsPanel=document.createElement('section');petsPanel.className='ai-performers';petsPanel.innerHTML='<div class="ai-performer-heading"><p>Add up to six pets. Choose what each performer sounds like.</p><button class="soft" type="button" id="aiAddPet">＋ Add pet</button></div><div id="aiPerformerList"></div><p class="ai-source-note">Pet voice plays its rhythm track. AI music plays the generated full mix alongside the pets; it is shared music, not separate animal vocals.</p><div class="ai-input-actions"><button class="soft" type="button" id="aiRecordPet">● Record</button><button class="soft" type="button" id="aiUploadPet">Upload audio</button><button class="soft" type="button" id="aiUsePreset">Use existing pet voice</button></div><small>Select a pet, then record for up to 12 seconds. The strongest 3 seconds are kept if needed. For uploads, use WAV, MP3 or M4A under 16 MB with up to 3 seconds of audible sound.</small>';
  headings[0].after(petsPanel);
@@ -39,7 +30,7 @@
  }
  petsPanel.addEventListener('click',e=>{const select=e.target.closest('[data-ai-select]'),remove=e.target.closest('[data-ai-remove]');if(select){selected=select.dataset.aiSelect;render()}if(remove)removeFromStage(remove.dataset.aiRemove)});
  petsPanel.addEventListener('change',e=>{if(!e.target.matches('[data-ai-source]'))return;const p=pets.find(p=>p.id===e.target.dataset.aiSource);p.aiPerformance=e.target.value;render();scheduleDraftSave()});
- function route(){const ai=document.body.dataset.studioView==='ai';if(ai){stageHost.append(stage);actionHost.append(bottom)}else{stageMarker.after(stage);bottomMarker.after(bottom)}if(demoContext)q('#aiExamplePlay').click();update()}
+ function route(){const ai=document.body.dataset.studioView==='ai';if(ai){stageHost.append(stage);actionHost.append(bottom)}else{stageMarker.after(stage);bottomMarker.after(bottom)}demoAudio.pause();update()}
  new MutationObserver(update).observe(q('#mixerPetSwitcher'),{childList:true});
  new MutationObserver(update).observe(q('#aiSongEditor'),{attributes:true,attributeFilter:['hidden']});
  window.addEventListener('hashchange',route);route();
