@@ -251,3 +251,5 @@ AI 生成声音的效果取决于参考音频质量、模型能力及具体生�
 See [28 November implementation and test notes](docs/PET_PERFORMANCE_2026-11-28.md) for original pet calls, saved expressions, the vinyl player and verified export checks.
 
 Use **English**, **繁體**, or **简体** beside the WER! logo to switch the interface language. Your browser remembers the choice across pages.
+
+Manual Compose includes My Pets thumbnails above the mixer. Click to add an owned pet to the stage, or select it if already present. New pets saved in another tab appear automatically. The stage supports six performers.

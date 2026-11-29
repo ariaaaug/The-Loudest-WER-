@@ -20,8 +20,8 @@
     for (const link of links) {
       const url = new URL(link.getAttribute('href'), location.href);
       if (url.origin !== location.origin || !/\/(index|studio|pets|collection|gallery)\.html$/.test(url.pathname)) continue;
-      if (url.searchParams.get('ui') === 'trilingual-v4') continue;
-      url.searchParams.set('ui', 'trilingual-v4');
+      if (url.searchParams.get('ui') === 'pet-library2') continue;
+      url.searchParams.set('ui', 'pet-library2');
       link.setAttribute('href', url.pathname + url.search + url.hash);
     }
   }

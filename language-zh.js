@@ -434,5 +434,11 @@ window.WERChinese = {
   "Sample added to the selected pet": "已将采样添加给所选宠物",
   "gentle expression": "轻柔表情",
   "normal expression": "自然表情",
-  "exciting expression": "兴奋表情"
+  "exciting expression": "兴奋表情",
+  "Manage My Pets ↗": "管理我的宠物 ↗",
+  "Choose a thumbnail to add a pet to the stage.": "点击缩略图，把宠物加入舞台。",
+  "Save or adopt a pet in My Pets to see it here.": "在「我的宠物」保存或领养后，就会显示在这里。",
+  "On stage ✓": "已在舞台 ✓",
+  "Stage full": "舞台已满",
+  "＋ Add to stage": "＋ 加入舞台"
 };

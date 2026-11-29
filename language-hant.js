@@ -434,5 +434,11 @@ window.WERTraditional = {
   "Sample added to the selected pet": "已將採樣添加給所選寵物",
   "gentle expression": "輕柔表情",
   "normal expression": "自然表情",
-  "exciting expression": "興奮表情"
+  "exciting expression": "興奮表情",
+  "Manage My Pets ↗": "管理我的寵物 ↗",
+  "Choose a thumbnail to add a pet to the stage.": "點選縮圖，把寵物加入舞台。",
+  "Save or adopt a pet in My Pets to see it here.": "在「我的寵物」儲存或領養後，就會顯示在這裡。",
+  "On stage ✓": "已在舞台 ✓",
+  "Stage full": "舞台已滿",
+  "＋ Add to stage": "＋ 加入舞台"
 };
