@@ -30,7 +30,7 @@
 .studio-page[data-studio-view="manual"] .manual-stage-dock .transport .square{width:42px;height:42px;min-width:42px;border-radius:12px;box-shadow:none;font-size:18px}
 .studio-page[data-studio-view="manual"] .manual-stage-dock .transport .waveform{display:none}
 .studio-page[data-studio-view="manual"] .manual-stage-dock .bottom-row{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:20px;background:#2e203b;border:1px solid #775482;border-radius:18px}
-.studio-page[data-studio-view="manual"] .manual-stage-dock .bottom-row>.step-title{font-size:18px!important;flex-basis:100%;margin:0!important}
+.studio-page[data-studio-view="manual"] .manual-stage-dock .bottom-row>.step-title{font-size:var(--wer-h2-size)!important;flex-basis:100%;margin:0!important}
 .studio-page[data-studio-view="manual"] .manual-stage-dock .save-cluster{display:flex;flex-wrap:wrap;gap:10px;width:100%;justify-content:flex-start}
 .studio-page[data-studio-view="manual"] .manual-stage-dock .bottom-row button{box-shadow:none;border-radius:18px;font-size:12px;padding:10px 14px}
 .studio-page[data-studio-view="manual"] .manual-stage-dock #random{width:100%;font-size:14px;justify-content:space-between;display:flex;align-items:center;gap:10px}

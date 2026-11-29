@@ -1,29 +1,30 @@
 // Translate presentation text in place so the audio engine and form state keep running.
 (() => {
-  const nav = document.querySelector('.topnav');
-  if (!nav) return;
-  const words = new Map(Object.entries(window.WERChinese));
+  const picker = document.querySelector('.brand-languages');
+  const dictionaries = {
+    'zh-CN': new Map(Object.entries(window.WERChinese)),
+    'zh-Hant': new Map(Object.entries(window.WERTraditional))
+  };
   const originals = new WeakMap();
   const attrs = ['aria-label', 'title', 'placeholder'];
   const skip = 'script,style,input:not([placeholder]):not([aria-label]),[contenteditable=true],[translate=no],.track-name strong,#vinylTitle,.recent-song b,.saved-voice small';
   const key = 'wer-interface-language';
-  let chinese = false;
-  try { chinese = localStorage.getItem(key) === 'zh-CN'; } catch {}
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'plain language-toggle';
-  button.setAttribute('translate', 'no');
-  nav.append(button);
+  let language = 'en';
+  try {
+    const stored = localStorage.getItem(key);
+    if (Object.hasOwn(dictionaries, stored)) language = stored;
+  } catch {}
 
   function phrase(source) {
+    const words = dictionaries[language];
     if (words.has(source)) return words.get(source);
     const parts = source.match(/^([^a-zA-Z0-9]*)([a-zA-Z].*?)([ ↗→✓]*)$/u);
     if (parts && words.has(parts[2])) return parts[1] + words.get(parts[2]) + parts[3];
     if (source.includes(' · ')) return source.split(' · ').map(phrase).join(' · ');
     const duration = source.match(/^about (.+)$/);
-    if (duration) return '约 ' + duration[1].replace(/(\d+)m/g, '$1 分').replace(/(\d+)s/g, '$1 秒');
+    if (duration) return (language === 'zh-Hant' ? '約 ' : '约 ') + duration[1].replace(/(\d+)m/g, '$1 分').replace(/(\d+)s/g, '$1 秒');
     const count = source.match(/^(\d+) (bars|beats|colors|pets|seconds)$/);
-    if (count) return count[1] + ' ' + ({bars:'小节',beats:'拍',colors:'色',pets:'只宠物',seconds:'秒'})[count[2]];
+    if (count) return count[1] + ' ' + ({bars:language === 'zh-Hant' ? '小節' : '小节',beats:'拍',colors:'色',pets:language === 'zh-Hant' ? '隻寵物' : '只宠物',seconds:'秒'})[count[2]];
     return source;
   }
 
@@ -32,7 +33,7 @@
     if (field === 'text' && node.parentElement?.closest('textarea')) return;
     const previous = originals.get(node)?.get(field);
     const source = previous && previous.output === current ? previous.source : current;
-    const result = chinese ? source.replace(/\S(?:[\s\S]*\S)?/, phrase) : source;
+    const result = language !== 'en' ? source.replace(/\S(?:[\s\S]*\S)?/, phrase) : source;
     if (result === current) return;
     if (!originals.has(node)) originals.set(node, new Map());
     originals.get(node).set(field, {source, output: result});
@@ -54,21 +55,23 @@
   }
 
   function apply() {
-    document.documentElement.lang = chinese ? 'zh-CN' : 'en';
-    button.textContent = chinese ? 'English' : '中文';
-    button.lang = chinese ? 'en' : 'zh-CN';
-    button.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到简体中文');
+    document.documentElement.lang = language;
+    for (const button of picker.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.lang === language));
+    }
     visit(document.body);
     visit(document.querySelector('title'));
   }
-  button.addEventListener('click', () => {
-    chinese = !chinese;
-    try { localStorage.setItem(key, chinese ? 'zh-CN' : 'en'); } catch {}
+  picker.addEventListener('click', event => {
+    const button = event.target.closest('button[lang]');
+    if (!button || button.lang === language) return;
+    language = button.lang;
+    try { localStorage.setItem(key, language); } catch {}
     apply();
   });
   apply();
   const observer = new MutationObserver(records => {
-    if (!chinese) return;
+    if (language === 'en') return;
     for (const record of records) {
       if (record.type === 'childList') record.addedNodes.forEach(visit);
       else if (record.type === 'attributes') {
