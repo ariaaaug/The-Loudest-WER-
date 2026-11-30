@@ -108,7 +108,7 @@ body.home-page .room-scene .room-guide {
 
 .room-guide-start {
   position: absolute;
-  z-index: 6;
+  z-index: 8;
   top: 76%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -126,6 +126,15 @@ body.home-page .room-scene .room-guide {
   text-decoration: none;
   text-shadow: 0 1px 3px #170f2a, 0 0 7px #ffd99599;
   pointer-events: auto;
+}
+
+.room-guide-start > span {
+  transform-origin: center;
+}
+
+.room-guide-start.is-opening > span {
+  transform: scale(1.06);
+  transition: transform 150ms ease-out;
 }
 
 .room-guide-start:focus-visible {

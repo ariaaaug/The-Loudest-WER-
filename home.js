@@ -1,25 +1,15 @@
 const $ = selector => document.querySelector(selector);
 const startLink = $('.room-guide-start');
-let openingPets = false;
 startLink.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !startLink.animate) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   event.preventDefault();
-  if (openingPets) return;
-  openingPets = true;
-
-  const animation = startLink.animate(
-    [{ scale: 1 }, { scale: 1.06 }],
-    { duration: 150, easing: 'ease-out', fill: 'forwards' }
-  );
-  const openPets = () => window.location.assign(startLink.href);
-  animation.finished.then(openPets, openPets);
+  if (startLink.classList.contains('is-opening')) return;
+  startLink.classList.add('is-opening');
+  window.setTimeout(() => window.location.assign(startLink.href), 150);
 });
-window.addEventListener('pageshow', () => {
-  openingPets = false;
-  startLink.getAnimations?.().forEach(animation => animation.cancel());
-});
+window.addEventListener('pageshow', () => startLink.classList.remove('is-opening'));
 const scene=$('.room-scene'), layoutItems=[...document.querySelectorAll('.room-pet')], layoutKey='loudestwer.homeLayout.v2';
 const layoutId=item=>item.dataset.roomPet;
 function readLayout(){try{return JSON.parse(localStorage.getItem(layoutKey))||{};}catch{return {};}}
@@ -60,7 +50,7 @@ document.addEventListener('pointerdown',e=>{const item=e.target.closest('.room-p
 document.addEventListener('pointermove',e=>{if(!moving)return;if(!moving.moved&&Math.hypot(e.clientX-moving.x,e.clientY-moving.y)<4)return;moving.moved=true;const width=moving.item.getBoundingClientRect().width/moving.sceneRect.width*100,height=moving.item.getBoundingClientRect().height/moving.sceneRect.height*100;moving.item.style.left=`${Math.max(0,Math.min(100-width,moving.left+(e.clientX-moving.x)/moving.sceneRect.width*100))}%`;moving.item.style.top=`${Math.max(0,Math.min(100-height,moving.top+(e.clientY-moving.y)/moving.sceneRect.height*100))}%`;e.preventDefault();},{passive:false});
 function finishMove(){if(!moving)return;if(moving.moved){savePosition(document.body.dataset.time,moving.item);ignoreNextClick=true;$('#roomStatus').textContent='Position saved';setTimeout(()=>ignoreNextClick=false,100);}moving=null;}
 document.addEventListener('pointerup',finishMove);document.addEventListener('pointercancel',finishMove);
-document.addEventListener('click',e=>{if(!ignoreNextClick&&(!document.body.classList.contains('layout-editing')||!e.target.closest('.room-pet')))return;e.preventDefault();e.stopPropagation();},true);
+document.addEventListener('click',e=>{if(!e.target.closest('.room-pet')||(!ignoreNextClick&&!document.body.classList.contains('layout-editing')))return;e.preventDefault();e.stopPropagation();},true);
 const petCall=new Audio('assets/sounds/cat-call.wav');petCall.volume=.45;
 const roomPets={
   'mystery-cat':{name:'Mystery Cat',zh:'',rate:.78},
