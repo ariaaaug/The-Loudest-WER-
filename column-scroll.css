@@ -192,3 +192,30 @@
 .studio-stage-band > .ai-performer-details {
   margin-bottom: 0;
 }
+
+.ai-pet-music-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-pet-music-heading h2,
+.ai-pet-music-heading .ai-record-row {
+  margin: 0 !important;
+}
+
+.ai-pet-file-tools {
+  width: 90%;
+}
+
+.ai-pet-file-tools > .ai-extra-tools {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 480px) {
+  .ai-pet-file-tools {
+    width: 100%;
+  }
+}
