@@ -110,15 +110,15 @@
 }
 
 #petSavedDialog {
-  width: min(390px, calc(100% - 32px));
+  width: min(475px, calc(100% - 32px));
 }
 
 #petSavedDialog .dialog-body {
   display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding: 28px 24px 20px;
-  text-align: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px 16px;
+  padding: 22px;
 }
 
 .pet-saved-portrait {
@@ -139,36 +139,24 @@
   image-rendering: pixelated;
 }
 
-.pet-saved-portrait span {
-  position: absolute;
-  right: -7px;
-  bottom: -7px;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  background: #ffe16a;
-  color: #211832;
-  font-weight: bold;
-  box-shadow: 2px 2px #0b0816;
-}
-
 #petSavedTitle {
-  margin: 4px 0 0;
+  margin: 0 0 5px;
   color: #fff0d6;
 }
 
 #petSavedPrompt {
-  max-width: 28ch;
   margin: 0;
 }
 
 .pet-saved-actions {
-  display: grid;
-  justify-items: stretch;
-  gap: 4px;
-  width: min(100%, 260px);
-  margin-top: 4px;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 12px;
+  border-top: 1px solid #604a84;
 }
 
 .pet-saved-actions a {
@@ -190,4 +178,35 @@
 
 #petPhotoDropStatus:empty {
   display: none;
+}
+
+
+.pets-page .pet-background-option label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pets-page .pet-background-option input[type="checkbox"] {
+  min-height: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #e480d3;
+}
+
+.pets-page .pixel-preview canvas {
+  background: conic-gradient(#2e2142 25%, #211832 0 50%, #2e2142 0 75%, #211832 0) 0 0 / 16px 16px;
+}
+
+@media (max-width: 360px) {
+  #petSavedDialog .dialog-body {
+    padding: 16px;
+    column-gap: 12px;
+  }
+
+  .pet-saved-portrait {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+  }
 }
