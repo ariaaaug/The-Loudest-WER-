@@ -51,13 +51,27 @@
  .studio-page[data-studio-view="manual"] #petMixer.studio-scroll-column{height:auto;max-height:none;overflow:visible}
 }
 
-/* Give the manual stage more space while keeping the mixer beside it. */
+/* Keep the stage dominant while giving the professional editor extra room. */
 @media (min-width: 901px) {
-  .studio-page[data-studio-view="manual"] .left-column {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  .studio-page[data-studio-view="ai"] .ai-create-grid {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   }
 
-  .studio-page[data-studio-view="manual"] .manual-stage-dock .stage {
-    max-height: 42vh;
+  .studio-page[data-studio-view="manual"] .left-column {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   }
+
+  .studio-page[data-studio-view="ai"] .ai-performance-result .stage,
+  .studio-page[data-studio-view="manual"] .manual-stage-dock .stage {
+    max-height: 48vh;
+  }
+}
+
+.studio-page[data-studio-view="ai"] .stage-window .tempo,
+.studio-page[data-studio-view="ai"] .stage-window .music-setting {
+  display: none;
+}
+
+.studio-page .ai-mode-switch > * {
+  padding-inline: 8px;
 }
