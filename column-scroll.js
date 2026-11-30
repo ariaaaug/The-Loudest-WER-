@@ -25,6 +25,10 @@
   petButton.addEventListener('click', () => showMusicPanel(false));
   showMusicPanel(true);
   aiTools.append(musicSwitch, backing, petMusic, performance.querySelector('.ai-result-actions'));
+  const bandTools = document.createElement('div');
+  bandTools.className = 'studio-stage-band';
+  bandTools.append(petMusic.querySelector('.ai-performer-details'));
+  performance.append(bandTools);
   aiGrid.prepend(performance);
   performance.after(aiTools);
 
