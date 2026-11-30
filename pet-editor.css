@@ -30,6 +30,16 @@
   gap: 10px;
 }
 
+.pets-page .creator-grid {
+  display: block;
+}
+
+.pet-photo-fields {
+  padding: 12px;
+  border: 1px solid #8065ae;
+  background: #211832;
+}
+
 .pet-photo-fields > label {
   display: grid;
   gap: 6px;
@@ -74,14 +84,12 @@
 
 @media (min-width: 900px) {
   .pets-page .creator-grid {
-    grid-template-columns: minmax(155px, 20%) minmax(0, 1fr);
-    align-items: start;
     padding: 16px;
-    gap: 16px;
   }
 
   .pets-page .pet-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(155px, 20%) repeat(2, minmax(0, 1fr));
+    align-items: stretch;
     gap: 14px;
   }
 
