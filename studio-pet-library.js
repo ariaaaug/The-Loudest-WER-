@@ -1,17 +1,17 @@
-// The mixer uses the same owned-pet collection as My Pets.
+// Both Studio modes use the same owned-pet collection as My Pets.
 (() => {
   const shelf = document.createElement('section');
   shelf.className = 'studio-pet-library';
   shelf.setAttribute('aria-label', 'My Pets');
   shelf.innerHTML = '<div class="pet-library-heading"><h3>My Pets</h3><a href="pets.html">Manage My Pets ↗</a></div><p>Choose a thumbnail to add a pet to the stage.</p><div class="pet-library-list"></div>';
-  const mixerSwitcher = document.querySelector('#mixerPetSwitcher');
+  const manualStage = document.querySelector('.manual-stage-dock');
   const aiTools = document.querySelector('#studioOwnedPetsTools');
   function placeShelf() {
     if (document.body.dataset.studioView === 'ai') {
       aiTools.append(shelf);
       list.after(hint);
     } else {
-      mixerSwitcher.before(shelf);
+      manualStage.append(shelf);
       list.before(hint);
     }
   }

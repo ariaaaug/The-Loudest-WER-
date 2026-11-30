@@ -283,3 +283,11 @@
   font-size: 11px;
   line-height: 1.5;
 }
+
+.studio-page[data-studio-view="manual"] .manual-stage-dock > .studio-pet-library {
+  margin: 0;
+  padding: 12px 16px;
+  background: #2d203b;
+  border: 1px solid #775482;
+  border-radius: 16px;
+}
