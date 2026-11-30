@@ -6,13 +6,23 @@
   shelf.innerHTML = '<div class="pet-library-heading"><h3>My Pets</h3><a href="pets.html">Manage My Pets ↗</a></div><p>Choose a thumbnail to add a pet to the stage.</p><div class="pet-library-list"></div>';
   const manualStage = document.querySelector('.manual-stage-dock');
   const aiTools = document.querySelector('#studioOwnedPetsTools');
+  const stageMembers = document.querySelector('#mixerPetSwitcher');
+  const selectedPet = stageMembers.nextElementSibling;
+  const mixerPosition = document.createComment('Stage member controls in the mixer');
+  stageMembers.before(mixerPosition);
+  const manualPets = document.createElement('div');
+  manualPets.className = 'manual-pet-selection';
   function placeShelf() {
     if (document.body.dataset.studioView === 'ai') {
+      mixerPosition.after(stageMembers, selectedPet);
+      manualPets.remove();
       aiTools.append(shelf);
       list.after(hint);
     } else {
       manualStage.append(shelf);
       list.before(hint);
+      manualPets.append(stageMembers, selectedPet);
+      shelf.append(manualPets);
     }
   }
   window.addEventListener('hashchange', placeShelf);

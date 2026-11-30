@@ -291,3 +291,15 @@
   border: 1px solid #775482;
   border-radius: 16px;
 }
+
+.manual-pet-selection {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #785688;
+}
+
+.studio-page[data-studio-view="manual"] .manual-pet-selection .selected-pet {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
