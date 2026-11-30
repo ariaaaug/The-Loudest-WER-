@@ -50,3 +50,14 @@
 @media(max-width:900px){
  .studio-page[data-studio-view="manual"] #petMixer.studio-scroll-column{height:auto;max-height:none;overflow:visible}
 }
+
+/* Give the manual stage more space while keeping the mixer beside it. */
+@media (min-width: 901px) {
+  .studio-page[data-studio-view="manual"] .left-column {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .studio-page[data-studio-view="manual"] .manual-stage-dock .stage {
+    max-height: 42vh;
+  }
+}

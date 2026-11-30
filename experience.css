@@ -337,3 +337,16 @@ body.home-page footer { border-top:0; }
 .pet-form-actions #savePetButton{flex:1}
 .pet-form-actions #cancelPetEdit{font-size:11px}
 @media(max-width:760px){.library-pet{gap:8px;padding:9px}.library-pet .pet-card-actions{justify-content:flex-start;flex-wrap:wrap}.library-pet .pet-select{padding:7px 8px}}
+
+/* Keep the studio entrance alongside the home heading. */
+.home-page-heading .home-studio-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.home-studio-entry p {
+  margin: 0;
+}
