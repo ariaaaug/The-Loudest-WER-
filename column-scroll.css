@@ -152,3 +152,24 @@
     min-width: 0;
   }
 }
+
+.studio-music-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.studio-music-switch button {
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+}
+
+.studio-music-switch [aria-pressed="true"] {
+  border-color: #ffe16a;
+  box-shadow: inset 0 -3px #ffe16a;
+}
+
+.studio-ai-tools > [hidden] {
+  display: none !important;
+}
