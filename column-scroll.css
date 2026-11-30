@@ -78,10 +78,6 @@
   display: none;
 }
 
-.ai-performer:has(> :nth-child(2):last-child) {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
 .ai-create-grid .ai-performance-result .transport-main {
   display: flex;
   flex-wrap: wrap;
@@ -218,4 +214,58 @@
   .ai-pet-file-tools {
     width: 100%;
   }
+}
+
+.studio-stage-band #studioBandTools .ai-performers {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.studio-stage-band #aiPerformerList {
+  grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.studio-stage-band .ai-performer {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 6px 8px;
+  background: #382344;
+  border: 1px solid #956e9b;
+}
+
+.studio-stage-band .ai-performer.selected {
+  background: #714284;
+  border-color: #ffda92;
+  box-shadow: none;
+}
+
+.studio-stage-band .ai-performer > [data-ai-select] {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 2px;
+  overflow-wrap: anywhere;
+}
+
+.studio-stage-band .ai-performer > [data-ai-remove] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+
+.studio-stage-band .ai-performer select {
+  width: 100%;
+  min-width: 0;
 }
