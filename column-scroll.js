@@ -4,7 +4,7 @@
   const performance = document.querySelector('.ai-performance-result');
   aiGrid.prepend(performance);
   aiGrid.append(performance.querySelector('.ai-result-actions'));
-  performance.after(aiGrid.querySelector('.ai-input-column'));
+  performance.after(aiGrid.querySelector('.layout-eleven'), aiGrid.querySelector('.ai-input-column'));
 
   const manualStage = document.querySelector('.manual-stage-dock');
   const rail = document.querySelector('.scene-rail');

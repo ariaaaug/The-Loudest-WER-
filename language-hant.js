@@ -362,6 +362,8 @@ window.WERTraditional = {
   "Remix uses the selected pet’s recording. ElevenLabs music generation is available separately below.": "混音使用當前寵物的錄音。下方也可以單獨使用 ElevenLabs 生成音樂。",
   "ElevenLabs generation": "ElevenLabs 音樂與音效",
   "Generate music from a description, or create a new sound for a pet.": "輸入描述生成音樂，或為寵物創作新音色。",
+  "Pet music": "寵物音樂",
+  "Record or upload a pet call to make a remix.": "錄製或上傳寵物叫聲，製作一段混音。",
   "Backing music": "伴奏音樂",
   "Pet sound": "寵物聲音",
   "Synthesized voice": "合成音色",
