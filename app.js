@@ -510,6 +510,36 @@ document.querySelector('#loopPlayback').addEventListener('change',e=>{
  loopPlayback=e.target.checked;
  notify(loopPlayback?'Loop on':'Play once');
 });
+const localGenerationHint = 'Open the Studio at http://127.0.0.1:8766/studio.html to generate music.';
+if (location.protocol === 'file:') $('#aiSongStatus').textContent = localGenerationHint;
+
+async function requestGeneratedAudio(path, payload) {
+ if (location.protocol === 'file:') throw new Error(localGenerationHint);
+ let response;
+ try {
+  response = await fetch(path, {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(payload)
+  });
+ } catch {
+  throw new Error('Could not reach the generation server. Check your connection and try again.');
+ }
+
+ switch (response.status) {
+  case 404:
+  case 405: throw new Error('This preview has no generation server. Open the Studio through its local server or deployed site.');
+  case 503: throw new Error('Generation is unavailable. Check the server configuration.');
+  case 429: throw new Error('Generation limit reached. Try again later.');
+  case 502: throw new Error('ElevenLabs could not generate audio. Try again later.');
+ }
+ if (!response.ok) throw new Error('Generation unavailable');
+ if (!response.headers.get('Content-Type')?.startsWith('audio/')) {
+  throw new Error('The generation server did not return audio.');
+ }
+ return response;
+}
+
 let pendingAiSample=null;
 document.querySelector('#generateAiSample').addEventListener('click',async()=>{
  const button=document.querySelector('#generateAiSample'),status=document.querySelector('#aiSampleStatus');
@@ -520,8 +550,7 @@ document.querySelector('#generateAiSample').addEventListener('click',async()=>{
  pendingAiSample=null;useButton.hidden=true;
  button.disabled=true;status.textContent='Generating a short sample……';
  try{
-  const response=await fetch(speech?'/api/generate-speech':'/api/generate-sample',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:idea})});
-  if(!response.ok)throw new Error(response.status===503?'API key is not configured · API':'Generation unavailable');
+  const response = await requestGeneratedAudio(speech ? '/api/generate-speech' : '/api/generate-sample', { text: idea });
   context ||= new(window.AudioContext||window.webkitAudioContext)();
   await context.resume();
   const buffer=await context.decodeAudioData(await response.arrayBuffer());
@@ -544,8 +573,11 @@ $('#generateAiSong').addEventListener('click',async()=>{
  if(idea.length<8){status.textContent='Describe the song in a little more detail';return}
  button.disabled=true;status.textContent='Composing a full song……';
  try{
-  const response=await fetch('/api/generate-song',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:idea,duration_ms:Number($('#aiSongDuration').value),instrumental:$('#aiSongInstrumental').checked})});
-  if(!response.ok)throw new Error(response.status===503?'API key is not configured · API':'Song generation unavailable');
+  const response = await requestGeneratedAudio('/api/generate-song', {
+   text: idea,
+   duration_ms: Number($('#aiSongDuration').value),
+   instrumental: $('#aiSongInstrumental').checked
+  });
   const blob=await response.blob();
   aiSongData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)});
   pauseAiSong();aiSongRange={start:0,end:0};aiSongVolume=70;showAiSong();
