@@ -34,4 +34,5 @@ for animal in ('graycat', 'dachshund', 'samoyed', 'hamster', 'seaotter'):
                         '-frames:v', '1', '-c:v', 'libwebp', '-lossless', '1', str(output / f'{name}.webp')], check=True)
         manifest[name] = {'fps': 12, 'frames': frames}
 (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+(output / 'manifest.js').write_text('window.WERPetMoodManifest = ' + json.dumps(manifest, indent=2) + ';\n')
 print(f'Converted {len(manifest)} complete transparent actions.')

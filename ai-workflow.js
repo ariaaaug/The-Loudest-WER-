@@ -16,8 +16,7 @@
  const stage=q('.stage-window'),stageMarker=document.createComment('shared stage');stage.before(stageMarker);
  const stageHost=document.createElement('div');stageHost.className='ai-stage-host';headings[2].after(stageHost);
  const bottom=q('.bottom-row'),bottomMarker=document.createComment('shared save');bottom.before(bottomMarker);
- const actionHost=document.createElement('div');actionHost.className='ai-result-actions';q('.ai-next').before(actionHost);
- q('.ai-next p').textContent='Save this performance, export audio or video, or continue to Manual Compose to edit rhythms and melodies.';
+ const actionHost=document.createElement('div');actionHost.className='ai-result-actions';stageHost.after(actionHost);
  const again=document.createElement('button');again.type='button';again.className='soft';again.textContent='Generate another version';again.onclick=()=>{if(confirm('Generate another version? Save this performance first if you want to keep the current music.'))q('#generateAiSong').click()};q('#aiSongEditor').append(again);
  q('#aiAddPet').onclick=()=>q('#add').click();
  q('#aiRecordPet').onclick=()=>q('#sourceRecord').click();q('#aiUploadPet').onclick=()=>q('#sourceUpload').click();

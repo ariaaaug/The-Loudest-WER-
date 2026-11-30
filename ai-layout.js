@@ -27,7 +27,7 @@
  function task(which){tabs.querySelector('[data-ai-task="'+which+'"]').click();eleven.querySelectorAll('[data-layout-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layoutTask===which)))}
  eleven.addEventListener('click',e=>{const b=e.target.closest('[data-layout-task]');if(b)task(b.dataset.layoutTask)});task('song');
  left.append(q('.ai-example'));
- const result=document.createElement('section');result.className='ai-performance-result';result.innerHTML='<div class="ai-result-heading"><h2>Your pet performance</h2><p>Choose a scene, move your pets, then listen and save.</p></div>';q('.ai-stage-host').before(result);result.append(q('.ai-stage-host'),q('.ai-result-actions'),q('.ai-next'));
+ const result=document.createElement('section');result.className='ai-performance-result';result.innerHTML='<div class="ai-result-heading"><h2>Your pet performance</h2><p>Choose a scene, move your pets, then listen and save.</p></div>';q('.ai-stage-host').before(result);result.append(q('.ai-stage-host'),q('.ai-result-actions'));
  const starters=[
   {name:'Gray Cat',asset:'gray-cat',file:'starter-cat.mp3'},
   {name:'Dachshund',asset:'dachshund',file:'starter-dachshund.mp3'},
