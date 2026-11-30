@@ -114,11 +114,12 @@
 }
 
 .studio-page[data-studio-view] .stage-window #stage {
-  width: 100% !important;
-  height: min(55dvh, calc(var(--studio-content-width) * 223 / 395));
-  aspect-ratio: auto;
+  width: min(100%, calc(57dvh * 395 / 223)) !important;
+  height: auto !important;
+  aspect-ratio: 395 / 223 !important;
   min-height: 0;
-  max-height: none;
+  max-height: none !important;
+  margin-inline: auto;
 }
 
 .studio-page .stage-window .scene-art {
