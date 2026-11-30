@@ -179,6 +179,10 @@
   border-radius: 16px;
 }
 
+.studio-stage-band .pet-library-heading {
+  display: none;
+}
+
 .studio-stage-band .studio-pet-library {
   margin-bottom: 0;
   padding-bottom: 0;
