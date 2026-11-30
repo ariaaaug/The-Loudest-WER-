@@ -113,26 +113,9 @@
   width: 100%;
 }
 
-.studio-page .stage-surround {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.studio-page #stageSurroundArt {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(20px) brightness(.58) saturate(.8);
-  transform: scale(1.12);
-  pointer-events: none;
-}
-
 .studio-page[data-studio-view] .stage-window #stage {
   position: relative;
-  width: min(100%, calc(57dvh * 395 / 223)) !important;
+  width: 100% !important;
   height: auto !important;
   aspect-ratio: 395 / 223 !important;
   min-height: 0;
