@@ -10,3 +10,84 @@
 .voice-wave{position:relative;border-radius:6px;overflow:hidden;background:#191223}
 .voice-wave canvas{display:block;width:100%;height:44px}
 .voice-wave i{position:absolute;inset-block:0;background:#ffd58022;border-inline:2px solid #ffd580}
+
+.pets-page .subpage-main {
+  width: min(1360px, 94vw) !important;
+  margin-block: 0 !important;
+  padding-inline: 0;
+}
+
+.pets-page .page-heading {
+  padding-block: 16px;
+}
+
+.pets-page .page-heading .eyebrow,
+.pets-page .page-heading h1,
+.pets-page .page-heading .subtitle {
+  margin-block: 0 4px;
+}
+
+.pets-page .page-heading h1 {
+  font-size: clamp(22px, 3vw, 32px) !important;
+}
+
+.pets-page .page-heading .subtitle {
+  max-width: none;
+}
+
+.pet-photo-fields,
+.pet-voice-fields {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 10px;
+}
+
+.pet-photo-fields > label {
+  display: grid;
+  gap: 6px;
+  color: #ffbde8;
+  font-family: 'Courier New', monospace;
+}
+
+.pet-photo-fields input {
+  min-width: 0;
+}
+
+.pet-photo-fields .file-drop {
+  min-height: 0;
+  padding: 8px 10px;
+}
+
+.pet-voice-fields .privacy-note {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .pets-page .creator-grid {
+    grid-template-columns: minmax(155px, 20%) minmax(0, 1fr);
+    align-items: start;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .pets-page .pet-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pets-page .pixel-preview {
+    min-height: 0;
+    padding: 12px 8px;
+    gap: 8px;
+  }
+
+  .pets-page .pixel-preview canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .pets-page .pixel-preview p {
+    position: static;
+  }
+}
