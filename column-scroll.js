@@ -58,7 +58,7 @@
   function arrangeManualStage() {
     if (document.body.dataset.studioView !== 'manual') return;
     manualStage.append(rail);
-    document.querySelector('#petMixer').after(document.querySelector('.bottom-row'));
+    document.querySelector('#petMixer .pet-mixer-body').append(document.querySelector('.bottom-row'));
   }
 
   window.addEventListener('hashchange', arrangeManualStage);

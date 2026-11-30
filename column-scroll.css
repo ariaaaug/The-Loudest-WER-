@@ -303,3 +303,39 @@
   padding-bottom: 0;
   border-bottom: 0;
 }
+
+.studio-page[data-studio-view="manual"] .creation-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.studio-page[data-studio-view="manual"]:not([data-manual-step="2"]) #makePattern,
+.studio-page[data-studio-view="manual"][data-manual-step="2"] .sound-panel > :not(#makePattern),
+.studio-page[data-studio-view="manual"][data-manual-step="3"] .sound-panel,
+.studio-page[data-studio-view="manual"]:not([data-manual-step="3"]) #listenSave {
+  display: none !important;
+}
+
+.studio-page[data-studio-view="manual"][data-manual-step="3"] #listenTogether {
+  display: inline-flex;
+  align-items: center;
+}
+
+.manual-step-complete {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin-top: 12px;
+}
+
+.manual-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+#manualNextStep {
+  width: min(420px, calc(100% - 32px));
+}
