@@ -25,14 +25,46 @@
   margin-top: 0;
 }
 
-.ai-create-grid .ai-result-heading,
-.manual-performance-heading {
-  display: block;
+.ai-create-grid .ai-result-heading {
+  display: none;
 }
 
-.ai-create-grid .ai-result-heading p,
-.manual-performance-heading p {
-  margin: 0 0 14px;
+.studio-page[data-studio-view="manual"] > main #manualStudioHeader,
+.studio-page[data-studio-view="ai"] .ai-layout-header {
+  margin-block: 0 12px;
+}
+
+.studio-page .ai-layout-header .eyebrow {
+  display: none;
+}
+
+.studio-page .ai-layout-header h1 {
+  margin-block: 0;
+}
+
+.ai-create-grid,
+.studio-page[data-studio-view="manual"] .left-column {
+  padding: clamp(12px, 1.8vw, 22px);
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.ai-create-grid > .ai-result-actions {
+  grid-column: 1 / -1;
+}
+
+.ai-input-column > .layout-eleven {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ai-input-column > .ai-preset-heading,
+.ai-input-column > .ai-preset-chips {
+  display: none;
+}
+
+.ai-performer:has(> :nth-child(2):last-child) {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .ai-create-grid .ai-performance-result .transport-main {
@@ -51,13 +83,17 @@
   padding-inline: 8px;
 }
 
-@media (min-width: 901px) {
-  .studio-page[data-studio-view="manual"] .manual-stage-dock .stage,
-  .ai-create-grid .ai-performance-result .stage {
-    aspect-ratio: 2.45;
-    min-height: 0;
-    max-height: 54vh;
-  }
+.studio-page[data-studio-view] .stage-window #stage {
+  width: min(100%, calc(48dvh * 395 / 223)) !important;
+  height: auto;
+  aspect-ratio: 395 / 223;
+  min-height: 0;
+  max-height: none;
+  margin-inline: auto;
+}
+
+.studio-page .stage-window .scene-art {
+  object-fit: contain;
 }
 
 @media (max-width: 900px) {

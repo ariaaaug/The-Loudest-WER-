@@ -5,7 +5,7 @@
  const header=document.createElement('header');header.className='ai-layout-header';header.innerHTML='<div><p class="eyebrow">LITTLE VOICES / BIG LITTLE SOUNDS</p><h1>Music Studio</h1></div><div class="ai-mode-switch"><button type="button" class="active" aria-pressed="true">Beginner · AI Generate</button><a href="#manual">Pro · Manual Compose</a></div>';
  const grid=document.createElement('div');grid.className='ai-create-grid';
  const left=document.createElement('section');left.className='ai-listen-column';left.innerHTML='<h2>Tap a pet. Hear its voice.</h2><p>Listen to a starter voice, then try your own recording.</p><div class="ai-demo-cards"></div><div class="ai-demo-player"><div><span id="layoutPreviewName">Your preview plays here</span></div><audio id="layoutPreviewAudio" controls preload="none"></audio><p class="ai-listen-note">Preview a voice above, or choose a finished recording below.</p></div>';
- const right=document.createElement('section');right.className='ai-input-column';right.innerHTML='<div class="ai-band-toggle"><button type="button" id="layoutCurrentPet">Selected pet</button><button type="button" id="layoutBand">Manage band</button></div><h2>Use your own pet voice</h2><div id="layoutUpload"></div><div class="ai-record-row"></div><p class="ai-preset-heading">No recording? Preview a starter voice.</p><div class="ai-preset-chips"></div><p class="ai-listen-note">To make a remix, record or upload a call for the selected pet. Starter voices remain available in Manual Compose.</p>';
+ const right=document.createElement('section');right.className='ai-input-column';right.innerHTML='<h2>Use your own pet voice</h2><div id="layoutUpload"></div><div class="ai-record-row"></div><p class="ai-preset-heading">No recording? Preview a starter voice.</p><div class="ai-preset-chips"></div><p class="ai-listen-note">To make a remix, record or upload a call for the selected pet. Starter voices remain available in Manual Compose.</p>';
  grid.append(left,right);body.prepend(header,grid);
  q('#aiTitle').hidden=true;q('#aiTitle').nextElementSibling.hidden=true;q('.ai-steps').hidden=true;q('.starter-voices').hidden=true;
  body.querySelectorAll(':scope > .eyebrow,:scope > .ai-step-heading').forEach(el=>el.hidden=true);
@@ -14,16 +14,13 @@
  const drop=q('#voiceDropZone');borrow(drop,q('#layoutUpload'));
  const record=q('#sourceRecord');borrow(record,right.querySelector('.ai-record-row'));
  const feedback=q('#voiceStatus');borrow(feedback,q('#layoutUpload'));
- const remix=q('#generateMeowRemix').closest('details');borrow(remix,right);remix.classList.add('ai-remix-tool');remix.open=true;
+ const remix=q('#generateMeowRemix').closest('details');borrow(remix,right);remix.classList.add('ai-remix-tool');remix.open=false;
  const trim=q('#clipEditor').closest('details');borrow(trim,right);trim.classList.add('ai-extra-tools');
- const info=document.createElement('p');info.className='ai-source-note';info.textContent='Remix uses the selected pet’s recording. ElevenLabs music generation is available separately below.';right.append(info);
- const performers=q('.ai-performers');const manage=document.createElement('details');manage.className='ai-performer-details';manage.innerHTML='<summary>Performers & sound sources</summary>';manage.append(performers);right.append(manage);
- right.querySelector('.ai-record-row').append(q('#aiAddPet'));
+ const performers=q('.ai-performers');const manage=document.createElement('details');manage.className='ai-performer-details';manage.innerHTML='<summary>Manage band</summary>';manage.append(performers);right.append(manage);
  q('#aiRecordPet').hidden=true;q('#aiUploadPet').hidden=true;
- q('#layoutCurrentPet').onclick=()=>{manage.open=true;manage.scrollIntoView({behavior:'smooth',block:'nearest'})};q('#layoutBand').onclick=q('#layoutCurrentPet').onclick;
  const tabs=q('.ai-task-tabs');tabs.hidden=true;
  const eleven=document.createElement('section');eleven.className='layout-eleven';eleven.innerHTML='<h2>ElevenLabs generation</h2><p>Generate music from a description, or create a new sound for a pet.</p><div class="ai-task-tabs" role="group" aria-label="ElevenLabs creation type"><button type="button" data-layout-task="song">Backing music</button><button type="button" data-layout-task="sample">Pet sound</button></div>';
- right.append(eleven);eleven.append(q('#aiSongDestination'),q('#aiSampleDestination'));
+ right.prepend(eleven);eleven.append(q('#aiSongDestination'),q('#aiSampleDestination'));
  function task(which){tabs.querySelector('[data-ai-task="'+which+'"]').click();eleven.querySelectorAll('[data-layout-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layoutTask===which)))}
  eleven.addEventListener('click',e=>{const b=e.target.closest('[data-layout-task]');if(b)task(b.dataset.layoutTask)});task('song');
  left.append(q('.ai-example'));
