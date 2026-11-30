@@ -40,11 +40,12 @@ document.addEventListener('pointermove',e=>{if(!moving)return;if(!moving.moved&&
 function finishMove(){if(!moving)return;if(moving.moved){savePosition(document.body.dataset.time,moving.item);ignoreNextClick=true;$('#roomStatus').textContent='Position saved';setTimeout(()=>ignoreNextClick=false,100);}moving=null;}
 document.addEventListener('pointerup',finishMove);document.addEventListener('pointercancel',finishMove);
 document.addEventListener('click',e=>{if(!e.target.closest('.room-pet')||(!ignoreNextClick&&!document.body.classList.contains('layout-editing')))return;e.preventDefault();e.stopPropagation();},true);
-const petCall=new Audio('assets/sounds/cat-call.wav');petCall.volume=.45;
+const petCall = new Audio();
+petCall.volume = .45;
 const roomPets={
-  'mystery-cat':{name:'Mystery Cat',zh:'',rate:.78},
-  'orange-cat':{name:'Orange Cat',zh:'',rate:1},
-  'white-cat':{name:'White Cat',zh:'',rate:1.3}
+  'mystery-cat':{name:'Mystery Cat',file:'preview-gray-cat.wav'},
+  'orange-cat':{name:'Orange Cat',file:'preview-dachshund.wav'},
+  'white-cat':{name:'White Cat',file:'starter-samoyed.mp3'}
 };
 document.querySelectorAll('[data-room-pet]').forEach(button=>button.addEventListener('click',()=>{
   
@@ -52,7 +53,9 @@ document.querySelectorAll('[data-room-pet]').forEach(button=>button.addEventList
   const wasZoomed=button.classList.contains('is-zoomed');
   document.querySelectorAll('.room-pet.is-zoomed').forEach(item=>{item.classList.remove('is-zoomed');item.setAttribute('aria-pressed','false');});
   if(!wasZoomed){button.classList.add('is-zoomed');button.setAttribute('aria-pressed','true');}
-  petCall.pause();petCall.currentTime=0;petCall.playbackRate=pet.rate;petCall.play().catch(()=>{});
+  petCall.pause();
+  petCall.src = 'assets/sounds/' + pet.file;
+  petCall.play().catch(() => {});
   $('#roomStatus').textContent=`${pet.name} says hello`;
 }));
 // A couple of recent sessions make the home feel lived in.
