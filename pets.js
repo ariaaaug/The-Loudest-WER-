@@ -51,7 +51,6 @@ photo.addEventListener('change',()=>{const file=photo.files?.[0];if(!file)return
 $('#pixelColors').addEventListener('input',drawPortrait);
 $('#portraitZoom').addEventListener('input',drawPortrait);
 $('#pixelSize').addEventListener('change',drawPortrait);
-const voice = createVoiceEditor();
 let selectedPetId='',editingPet=null,editingPetId='';
 function renderOwned(){
   const owned=WERStore.getOwned(),cards=WERStore.getAllPets().filter(p=>owned.includes(p.id));
@@ -68,15 +67,15 @@ function renderAdoption(){
   $('#adoptionPets').innerHTML=WERStore.getCatalogPets().map(p=>`<article class="adoption-card ${p.theme||''}"><div class="adoption-art"><img src="${p.image||`assets/pets/${p.asset||p.id}.png`}" alt=""><span>${p.emoji||'✦'}</span></div><div class="adoption-copy"><small>PIXEL PETS</small><h3>${esc(p.name)}</h3><p>${esc(p.role||'A little friend')}<br></p><button class="${owned.includes(p.id)?'soft':'primary'}" data-adopt="${esc(p.id)}" ${owned.includes(p.id)?'disabled':''}>${owned.includes(p.id)?'Adopted ✓':'Adopt'}</button></div></article>`).join('');
 }
 function resetPetForm(){
-  editingPet=null;editingPetId='';pixelPortrait='';photoImage=null;photoChanged=false;voice.reset();
-  $('#petForm').reset();$('#pixelColorsValue').textContent='6 colors';$('#voicePreview').hidden=true;$('#voicePreview').removeAttribute('src');$('#voiceStatus').textContent='Optional';
+  editingPet=null;editingPetId='';pixelPortrait='';photoImage=null;photoChanged=false;
+  $('#petForm').reset();$('#pixelColorsValue').textContent='6 colors';$('#petSaveStatus').textContent='';
   $('#photoHint').hidden=false;$('#photoHint').textContent='Your pixel preview appears here.';
   pctx.clearRect(0,0,192,192);$('#savePetButton').textContent='Save to My Pets';$('#cancelPetEdit').hidden=true;$('#petFormTitle').innerHTML='<i class="dot"></i> CREATE YOUR PET · new_friend.exe';
 }
 function beginPetEdit(id){
   const pet=WERStore.getAllPets().find(item=>item.id===id);if(!pet)return;
-  editingPet={...pet};editingPetId=id;selectedPetId=id;pixelPortrait=pet.image||'';photoImage=null;photoChanged=false;voice.reset(pet);
-  $('#petNameInput').value=pet.name||'';$('#petPhoto').value='';$('#petVoice').value='';
+  editingPet={...pet};editingPetId=id;selectedPetId=id;pixelPortrait=pet.image||'';photoImage=null;photoChanged=false;
+  $('#petNameInput').value=pet.name||'';$('#petPhoto').value='';$('#petSaveStatus').textContent='';
   $('#pixelColors').value='6';$('#portraitZoom').value='1';$('#pixelSize').value='32';$('#pixelColorsValue').textContent='6 colors';
   pctx.clearRect(0,0,192,192);$('#photoHint').hidden=true;
   const imageSource=pet.image||`assets/pets/${pet.asset||pet.id}.png`;
@@ -102,11 +101,23 @@ $('#ownedPets').addEventListener('click',e=>{
 $('#cancelPetEdit').addEventListener('click',resetPetForm);
 $('#adoptionPets').addEventListener('click',e=>{const b=e.target.closest('[data-adopt]');if(!b)return;WERStore.adopt(b.dataset.adopt);renderOwned();renderAdoption();});
 $('#petForm').addEventListener('submit',e=>{
-  e.preventDefault();if(voice.busy)return;const name=$('#petNameInput').value.trim();if(!name)return;
+  e.preventDefault();const name=$('#petNameInput').value.trim();if(!name)return;
   const original=editingPet||{};
-  const pet={...original,id:editingPet?editingPet.id:`pet-${Date.now()}`,name,kind:original.kind||'Custom',role:original.role||'A voice all their own',image:pixelPortrait||original.image||'assets/pets/cat.png',voiceName:voice.name||original.voiceName,audioData:voice.data||original.audioData||'',custom:original.custom??!WERStore.getCatalogPets().some(item=>item.id===original.id),color:original.color||'#e598bf',light:original.light||'#f8c9db',dark:original.dark||'#765080',wave:original.wave||'triangle',base:original.base||440,volume:original.volume??55,pitch:original.pitch??0,tone:voice.data?'custom':original.tone||(original.audioData?'custom':'signature'),repeat:original.repeat||'loop',muted:original.muted||false,steps:original.steps||[0,4]};
-  if(!WERStore.savePet(pet)){petNotice('Browser storage is full. Please choose a smaller photo or audio clip.');return;}
-  WERStore.adopt(pet.id);selectedPetId=pet.id;const message=editingPet?`${name} was updated`:`${name} is now in My Pets`;
-  resetPetForm();renderOwned();renderAdoption();petNotice(message);
+  const pet={...original,id:editingPet?editingPet.id:`pet-${Date.now()}`,name,kind:original.kind||'Custom',role:original.role||'A voice all their own',image:pixelPortrait||original.image||'assets/pets/cat.png',custom:original.custom??!WERStore.getCatalogPets().some(item=>item.id===original.id),color:original.color||'#e598bf',light:original.light||'#f8c9db',dark:original.dark||'#765080',wave:original.wave||'triangle',base:original.base||440,volume:original.volume??55,pitch:original.pitch??0,tone:original.tone||(original.audioData?'custom':'signature'),repeat:original.repeat||'loop',muted:original.muted||false,steps:original.steps||[0,4]};
+  if (!WERStore.savePet(pet)) {
+    $('#petSaveStatus').textContent = 'Could not save your pet. Try a smaller photo.';
+    return;
+  }
+  if (!WERStore.getOwned().includes(pet.id) && !WERStore.adopt(pet.id)) {
+    if (!editingPet) WERStore.removePet(pet.id);
+    $('#petSaveStatus').textContent = 'Could not save your pet. Try a smaller photo.';
+    return;
+  }
+  const message = editingPet ? 'Pet changes saved.' : 'Pet saved to My Pets!';
+  selectedPetId = pet.id;
+  resetPetForm();
+  renderOwned();
+  renderAdoption();
+  $('#petSaveStatus').textContent = message;
 });
 renderOwned();renderAdoption();
