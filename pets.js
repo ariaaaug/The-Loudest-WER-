@@ -119,5 +119,7 @@ $('#petForm').addEventListener('submit',e=>{
   renderOwned();
   renderAdoption();
   $('#petSaveStatus').textContent = message;
+  $('#petSavedStudio').href = 'studio.html?ui=pet-library2&pet=' + encodeURIComponent(pet.id) + '#manual';
+  $('#petSavedDialog').showModal();
 });
 renderOwned();renderAdoption();
