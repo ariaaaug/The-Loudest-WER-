@@ -15,7 +15,7 @@
  const feedback=q('#voiceStatus');borrow(feedback,q('#layoutUpload'));
  const remix=q('#generateMeowRemix').closest('details');borrow(remix,right);remix.classList.add('ai-remix-tool');remix.open=true;
  const trim=q('#clipEditor').closest('details');borrow(trim,right);trim.classList.add('ai-extra-tools');
- const performers=q('.ai-performers');const manage=document.createElement('details');manage.className='ai-performer-details';manage.innerHTML='<summary>Manage band</summary>';manage.append(performers);right.append(manage);
+ const performers=q('.ai-performers');const manage=document.createElement('div');manage.className='ai-performer-details';manage.append(performers);right.append(manage);
  q('#aiRecordPet').hidden=true;q('#aiUploadPet').hidden=true;
  const tabs=q('.ai-task-tabs');tabs.hidden=true;
  const backing=document.createElement('section');

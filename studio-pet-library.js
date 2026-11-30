@@ -5,9 +5,9 @@
   shelf.setAttribute('aria-label', 'My Pets');
   shelf.innerHTML = '<div class="pet-library-heading"><h3>My Pets</h3><a href="pets.html">Manage My Pets ↗</a></div><p>Choose a thumbnail to add a pet to the stage.</p><div class="pet-library-list"></div>';
   const mixerSwitcher = document.querySelector('#mixerPetSwitcher');
-  const aiTools = document.querySelector('.ai-performer-details');
+  const aiTools = document.querySelector('#studioOwnedPetsTools');
   function placeShelf() {
-    if (document.body.dataset.studioView === 'ai') aiTools.before(shelf);
+    if (document.body.dataset.studioView === 'ai') aiTools.append(shelf);
     else mixerSwitcher.before(shelf);
   }
   window.addEventListener('hashchange', placeShelf);

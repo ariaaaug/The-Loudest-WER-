@@ -170,7 +170,8 @@
   box-shadow: inset 0 -3px #ffe16a;
 }
 
-.studio-ai-tools > [hidden] {
+.studio-ai-tools > [hidden],
+.studio-stage-band > [hidden] {
   display: none !important;
 }
 
@@ -182,9 +183,10 @@
   border-radius: 16px;
 }
 
-.studio-stage-band > .studio-pet-library {
-  margin-top: 0;
-  padding-top: 0;
+.studio-stage-band .studio-pet-library {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .studio-stage-band > .ai-performer-details {

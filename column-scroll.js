@@ -6,28 +6,49 @@
   aiTools.className = 'studio-ai-tools';
   const backing = aiGrid.querySelector('.layout-eleven');
   const petMusic = aiGrid.querySelector('.ai-input-column');
-  backing.id = 'studioBackingTools';
-  petMusic.id = 'studioPetMusicTools';
+  function panelSwitch(label, options) {
+    const group = document.createElement('div');
+    group.className = 'studio-music-switch';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', label);
 
-  const musicSwitch = document.createElement('div');
-  musicSwitch.className = 'studio-music-switch';
-  musicSwitch.setAttribute('role', 'group');
-  musicSwitch.setAttribute('aria-label', 'Music type');
-  musicSwitch.innerHTML = '<button type="button" class="soft" aria-controls="studioBackingTools" aria-pressed="true">Backing music</button><button type="button" class="soft" aria-controls="studioPetMusicTools" aria-pressed="false">Pet music</button>';
-  const [backingButton, petButton] = musicSwitch.querySelectorAll('button');
-  function showMusicPanel(showBacking) {
-    backing.hidden = !showBacking;
-    petMusic.hidden = showBacking;
-    backingButton.setAttribute('aria-pressed', String(showBacking));
-    petButton.setAttribute('aria-pressed', String(!showBacking));
+    const buttons = options.map(([text, id, panel]) => {
+      panel.id = id;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'soft';
+      button.textContent = text;
+      button.setAttribute('aria-controls', id);
+      group.append(button);
+      return button;
+    });
+
+    function activate(index) {
+      options.forEach(([, , panel], i) => {
+        panel.hidden = i !== index;
+        buttons[i].setAttribute('aria-pressed', String(i === index));
+      });
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => activate(index)));
+    activate(0);
+    return group;
   }
-  backingButton.addEventListener('click', () => showMusicPanel(true));
-  petButton.addEventListener('click', () => showMusicPanel(false));
-  showMusicPanel(true);
+
+  const musicSwitch = panelSwitch('Music type', [
+    ['Backing music', 'studioBackingTools', backing],
+    ['Pet music', 'studioPetMusicTools', petMusic]
+  ]);
   aiTools.append(musicSwitch, backing, petMusic, performance.querySelector('.ai-result-actions'));
+
   const bandTools = document.createElement('div');
   bandTools.className = 'studio-stage-band';
-  bandTools.append(petMusic.querySelector('.ai-performer-details'));
+  const ownedPets = document.createElement('div');
+  const band = petMusic.querySelector('.ai-performer-details');
+  const bandSwitch = panelSwitch('Stage pets', [
+    ['My Pets', 'studioOwnedPetsTools', ownedPets],
+    ['Manage band', 'studioBandTools', band]
+  ]);
+  bandTools.append(bandSwitch, ownedPets, band);
   performance.append(bandTools);
   aiGrid.prepend(performance);
   performance.after(aiTools);
