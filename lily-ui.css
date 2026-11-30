@@ -126,15 +126,28 @@ body.home-page .room-scene .room-guide {
   text-decoration: none;
   text-shadow: 0 1px 3px #170f2a, 0 0 7px #ffd99599;
   pointer-events: auto;
+  user-select: none;
+}
+
+.home-page .room-guide-start:hover,
+.home-page .room-guide-start:active {
+  transform: translate(-50%, -50%);
+  filter: none;
+  box-shadow: none !important;
 }
 
 .room-guide-start > span {
   transform-origin: center;
 }
 
-.room-guide-start.is-opening > span {
-  transform: scale(1.06);
-  transition: transform 150ms ease-out;
+@media (prefers-reduced-motion: no-preference) {
+  .room-guide-start > span {
+    transition: transform 120ms ease-out;
+  }
+
+  .room-guide-start:active > span {
+    transform: scale(1.06);
+  }
 }
 
 .room-guide-start:focus-visible {

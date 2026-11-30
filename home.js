@@ -1,15 +1,4 @@
 const $ = selector => document.querySelector(selector);
-const startLink = $('.room-guide-start');
-startLink.addEventListener('click', event => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  event.preventDefault();
-  if (startLink.classList.contains('is-opening')) return;
-  startLink.classList.add('is-opening');
-  window.setTimeout(() => window.location.assign(startLink.href), 150);
-});
-window.addEventListener('pageshow', () => startLink.classList.remove('is-opening'));
 const scene=$('.room-scene'), layoutItems=[...document.querySelectorAll('.room-pet')], layoutKey='loudestwer.homeLayout.v2';
 const layoutId=item=>item.dataset.roomPet;
 function readLayout(){try{return JSON.parse(localStorage.getItem(layoutKey))||{};}catch{return {};}}
