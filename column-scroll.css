@@ -1,4 +1,4 @@
-/* Stage first, then Studio tools in normal page flow. */
+/* Studio stage and controls share two columns on desktop. */
 .studio-page[data-studio-view="manual"] .left-column {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -9,7 +9,6 @@
 }
 
 .ai-create-grid > .ai-performance-result {
-  grid-column: 1 / -1;
   min-width: 0;
   padding: 0;
   margin: 0;
@@ -48,12 +47,15 @@
   gap: clamp(14px, 1.8vw, 24px);
 }
 
-.ai-create-grid > .ai-result-actions {
-  grid-column: 1 / -1;
+.studio-ai-tools {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 14px;
 }
 
-.ai-create-grid > .layout-eleven,
-.ai-create-grid > .ai-input-column {
+.studio-ai-tools > .layout-eleven,
+.studio-ai-tools > .ai-input-column {
   min-width: 0;
   margin: 0;
   padding: clamp(14px, 2vw, 24px);
@@ -130,5 +132,23 @@
 @media (max-width: 900px) {
   .ai-create-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 901px) {
+  .ai-create-grid,
+  .studio-page[data-studio-view="manual"] .left-column {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .studio-page[data-studio-view="manual"] .manual-stage-dock {
+    grid-row: 1 / span 2;
+  }
+
+  .studio-page[data-studio-view="manual"] #petMixer,
+  .studio-page[data-studio-view="manual"] .left-column > .bottom-row {
+    grid-column: 2;
+    min-width: 0;
   }
 }
