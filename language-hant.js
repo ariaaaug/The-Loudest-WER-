@@ -14,6 +14,8 @@ window.WERTraditional = {
   "MOOD": "氛圍",
   "WELCOME TO WER!": "歡迎來到 WER！",
   "Click to start creating": "點擊以開始創作",
+  "How to play": "怎麼玩",
+  "Press Play together to hear your band.": "點選「播放合奏」，聽聽寵物樂隊的表演。",
   "Open Music Studio": "打開音樂工作室",
   "Choose a pet. Add a sound.": "選一隻寵物，加一種聲音。",
   "Make music together.": "一起做音樂。",

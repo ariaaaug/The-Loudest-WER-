@@ -14,6 +14,8 @@ window.WERChinese = {
   "MOOD": "氛围",
   "WELCOME TO WER!": "欢迎来到 WER！",
   "Click to start creating": "点击以开始创作",
+  "How to play": "怎么玩",
+  "Press Play together to hear your band.": "点击「播放合奏」，听听宠物乐队的表演。",
   "Open Music Studio": "打开音乐工作室",
   "Choose a pet. Add a sound.": "选一只宠物，加一种声音。",
   "Make music together.": "一起做音乐。",
