@@ -36,6 +36,51 @@ function mergeSpeckles(data,size){
     for(const [color,count] of counts)if(count>=5){out[i]=color;break}
   }
 }
+function removePlainBackground(data, size) {
+  const edge = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (x === 0 || y === 0 || x === size - 1 || y === size - 1) edge.push(y * size + x);
+    }
+  }
+  const matches = (pixel, reference) => {
+    const i = pixel * 4, j = reference * 4;
+    return data[i + 3] >= 128 && data[j + 3] >= 128 &&
+      Math.hypot(data[i] - data[j], data[i + 1] - data[j + 1], data[i + 2] - data[j + 2]) <= 46;
+  };
+  let seeds = [];
+  let reference;
+  for (const candidate of edge) {
+    const similar = edge.filter(pixel => matches(pixel, candidate));
+    if (similar.length <= seeds.length) continue;
+    seeds = similar;
+    reference = candidate;
+  }
+  if (seeds.length < edge.length * .6) return false;
+
+  const background = new Set(seeds);
+  const queue = [...seeds];
+  for (let i = 0; i < queue.length; i++) {
+    const pixel = queue[i], x = pixel % size, y = Math.floor(pixel / size);
+    const neighbors = [];
+    if (x > 0) neighbors.push(pixel - 1);
+    if (x < size - 1) neighbors.push(pixel + 1);
+    if (y > 0) neighbors.push(pixel - size);
+    if (y < size - 1) neighbors.push(pixel + size);
+    for (const next of neighbors) {
+      if (background.has(next) || !matches(next, reference)) continue;
+      background.add(next);
+      queue.push(next);
+    }
+  }
+  let foreground = 0;
+  for (let i = 0; i < size * size; i++) {
+    if (!background.has(i) && data[i * 4 + 3] >= 128) foreground++;
+  }
+  if (foreground < size * size * .03) return false;
+  for (const pixel of background) data[pixel * 4 + 3] = 0;
+  return true;
+}
 function drawPortrait(){
   if(!photoImage||(editingPet&&!photoChanged))return;
   const size=Number($('#pixelSize').value),colors=Number($('#pixelColors').value);
@@ -43,7 +88,11 @@ function drawPortrait(){
   const tiny=document.createElement('canvas');tiny.width=size;tiny.height=size;const t=tiny.getContext('2d',{willReadFrequently:true});
   const scale=Math.max(size/photoImage.width,size/photoImage.height)*Number($('#portraitZoom').value),w=photoImage.width*scale,h=photoImage.height*scale;
   t.imageSmoothingEnabled=true;t.imageSmoothingQuality='high';t.drawImage(photoImage,(size-w)/2,(size-h)/2,w,h);
-  const pixels=t.getImageData(0,0,size,size);limitedPalette(pixels.data,colors);mergeSpeckles(pixels.data,size);t.putImageData(pixels,0,0);
+  const pixels=t.getImageData(0,0,size,size);
+  const removeBackground = $('#removePetBackground').checked;
+  const removed = removeBackground && removePlainBackground(pixels.data, size);
+  $('#petBackgroundHint').textContent = removed ? 'Background removed. Check the preview.' : removeBackground ? 'No plain background found. The photo was kept.' : 'Works best with a plain background.';
+  limitedPalette(pixels.data,colors);mergeSpeckles(pixels.data,size);t.putImageData(pixels,0,0);
   pctx.clearRect(0,0,192,192);pctx.imageSmoothingEnabled=false;pctx.drawImage(tiny,0,0,192,192);
   pixelPortrait=preview.toDataURL('image/png');$('#photoHint').hidden=true;
 }
@@ -51,7 +100,7 @@ photo.addEventListener('change',()=>{const file=photo.files?.[0];if(!file)return
 $('#pixelColors').addEventListener('input',drawPortrait);
 $('#portraitZoom').addEventListener('input',drawPortrait);
 $('#pixelSize').addEventListener('change',drawPortrait);
-const voice = createVoiceEditor();
+$('#removePetBackground').addEventListener('change',drawPortrait);
 let selectedPetId='',editingPet=null,editingPetId='';
 function renderOwned(){
   const owned=WERStore.getOwned(),cards=WERStore.getAllPets().filter(p=>owned.includes(p.id));
@@ -68,15 +117,15 @@ function renderAdoption(){
   $('#adoptionPets').innerHTML=WERStore.getCatalogPets().map(p=>`<article class="adoption-card ${p.theme||''}"><div class="adoption-art"><img src="${p.image||`assets/pets/${p.asset||p.id}.png`}" alt=""><span>${p.emoji||'✦'}</span></div><div class="adoption-copy"><small>PIXEL PETS</small><h3>${esc(p.name)}</h3><p>${esc(p.role||'A little friend')}<br></p><button class="${owned.includes(p.id)?'soft':'primary'}" data-adopt="${esc(p.id)}" ${owned.includes(p.id)?'disabled':''}>${owned.includes(p.id)?'Adopted ✓':'Adopt'}</button></div></article>`).join('');
 }
 function resetPetForm(){
-  editingPet=null;editingPetId='';pixelPortrait='';photoImage=null;photoChanged=false;voice.reset();
-  $('#petForm').reset();$('#pixelColorsValue').textContent='6 colors';$('#voicePreview').hidden=true;$('#voicePreview').removeAttribute('src');$('#voiceStatus').textContent='Optional';
+  editingPet=null;editingPetId='';pixelPortrait='';photoImage=null;photoChanged=false;
+  $('#petForm').reset();$('#petBackgroundHint').textContent='Works best with a plain background.';$('#pixelColorsValue').textContent='6 colors';$('#petSaveStatus').textContent='';
   $('#photoHint').hidden=false;$('#photoHint').textContent='Your pixel preview appears here.';
   pctx.clearRect(0,0,192,192);$('#savePetButton').textContent='Save to My Pets';$('#cancelPetEdit').hidden=true;$('#petFormTitle').innerHTML='<i class="dot"></i> CREATE YOUR PET · new_friend.exe';
 }
 function beginPetEdit(id){
   const pet=WERStore.getAllPets().find(item=>item.id===id);if(!pet)return;
-  editingPet={...pet};editingPetId=id;selectedPetId=id;pixelPortrait=pet.image||'';photoImage=null;photoChanged=false;voice.reset(pet);
-  $('#petNameInput').value=pet.name||'';$('#petPhoto').value='';$('#petVoice').value='';
+  editingPet={...pet};editingPetId=id;selectedPetId=id;pixelPortrait=pet.image||'';photoImage=null;photoChanged=false;
+  $('#petNameInput').value=pet.name||'';$('#petPhoto').value='';$('#removePetBackground').checked=false;$('#petBackgroundHint').textContent='Works best with a plain background.';$('#petSaveStatus').textContent='';
   $('#pixelColors').value='6';$('#portraitZoom').value='1';$('#pixelSize').value='32';$('#pixelColorsValue').textContent='6 colors';
   pctx.clearRect(0,0,192,192);$('#photoHint').hidden=true;
   const imageSource=pet.image||`assets/pets/${pet.asset||pet.id}.png`;
@@ -102,11 +151,26 @@ $('#ownedPets').addEventListener('click',e=>{
 $('#cancelPetEdit').addEventListener('click',resetPetForm);
 $('#adoptionPets').addEventListener('click',e=>{const b=e.target.closest('[data-adopt]');if(!b)return;WERStore.adopt(b.dataset.adopt);renderOwned();renderAdoption();});
 $('#petForm').addEventListener('submit',e=>{
-  e.preventDefault();if(voice.busy)return;const name=$('#petNameInput').value.trim();if(!name)return;
+  e.preventDefault();const name=$('#petNameInput').value.trim();if(!name)return;
   const original=editingPet||{};
-  const pet={...original,id:editingPet?editingPet.id:`pet-${Date.now()}`,name,kind:original.kind||'Custom',role:original.role||'A voice all their own',image:pixelPortrait||original.image||'assets/pets/cat.png',voiceName:voice.name||original.voiceName,audioData:voice.data||original.audioData||'',custom:original.custom??!WERStore.getCatalogPets().some(item=>item.id===original.id),color:original.color||'#e598bf',light:original.light||'#f8c9db',dark:original.dark||'#765080',wave:original.wave||'triangle',base:original.base||440,volume:original.volume??55,pitch:original.pitch??0,tone:voice.data?'custom':original.tone||(original.audioData?'custom':'signature'),repeat:original.repeat||'loop',muted:original.muted||false,steps:original.steps||[0,4]};
-  if(!WERStore.savePet(pet)){petNotice('Browser storage is full. Please choose a smaller photo or audio clip.');return;}
-  WERStore.adopt(pet.id);selectedPetId=pet.id;const message=editingPet?`${name} was updated`:`${name} is now in My Pets`;
-  resetPetForm();renderOwned();renderAdoption();petNotice(message);
+  const pet={...original,id:editingPet?editingPet.id:`pet-${Date.now()}`,name,kind:original.kind||'Custom',role:original.role||'A voice all their own',image:pixelPortrait||original.image||'assets/pets/cat.png',custom:original.custom??!WERStore.getCatalogPets().some(item=>item.id===original.id),color:original.color||'#e598bf',light:original.light||'#f8c9db',dark:original.dark||'#765080',wave:original.wave||'triangle',base:original.base||440,volume:original.volume??55,pitch:original.pitch??0,tone:original.tone||(original.audioData?'custom':'signature'),repeat:original.repeat||'loop',muted:original.muted||false,steps:original.steps||[0,4]};
+  if (!WERStore.savePet(pet)) {
+    $('#petSaveStatus').textContent = 'Could not save your pet. Try a smaller photo.';
+    return;
+  }
+  if (!WERStore.getOwned().includes(pet.id) && !WERStore.adopt(pet.id)) {
+    if (!editingPet) WERStore.removePet(pet.id);
+    $('#petSaveStatus').textContent = 'Could not save your pet. Try a smaller photo.';
+    return;
+  }
+  const message = editingPet ? 'Pet changes saved.' : 'Pet saved to My Pets!';
+  selectedPetId = pet.id;
+  resetPetForm();
+  renderOwned();
+  renderAdoption();
+  $('#petSaveStatus').textContent = message;
+  $('#petSavedStudio').href = 'studio.html?ui=pet-library2&pet=' + encodeURIComponent(pet.id) + '#manual';
+  $('#petSavedPortrait').src = pet.image;
+  $('#petSavedDialog').showModal();
 });
 renderOwned();renderAdoption();

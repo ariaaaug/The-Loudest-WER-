@@ -1,11 +1,55 @@
 /* A focused manual workflow; the same composition and audio engine remain in use. */
 (() => {
  const q=s=>document.querySelector(s),mixer=q('.pet-mixer-body'),source=q('.sound-source'),composition=q('.sound-composition');
- const guide=document.createElement('nav');guide.className='creation-steps';guide.setAttribute('aria-label','Manual creation steps');
- guide.innerHTML='<a href="#chooseSound">1 <span>Choose a sound</span></a><a href="#makePattern">2 <span>Make a pattern</span></a><a href="#listenSave">3 <span>Listen & save</span></a>';
- // Step links scroll inside the manual view without changing the mode route.
- guide.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();q(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})}));
- mixer.prepend(guide);source.id='chooseSound';composition.id='makePattern';q('.bottom-row').id='listenSave';
+ const panels = [source, composition, q('.bottom-row')];
+ const steps = ['Choose a sound', 'Make a pattern', 'Listen & save'];
+ const stepIds = ['chooseSound', 'makePattern', 'listenSave'];
+ const guide = document.createElement('nav');
+ guide.className = 'creation-steps studio-music-switch';
+ guide.setAttribute('aria-label', 'Manual creation steps');
+ const stepButtons = steps.map((label, index) => {
+  panels[index].id = stepIds[index];
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'soft';
+  button.setAttribute('aria-controls', stepIds[index]);
+  button.innerHTML = '<span aria-hidden="true">' + (index + 1) + ' </span><span>' + label + '</span>';
+  button.addEventListener('click', () => showStep(index));
+  guide.append(button);
+  return button;
+ });
+ function showStep(index) {
+  document.body.dataset.manualStep = String(index + 1);
+  stepButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+ }
+ mixer.prepend(guide);
+ showStep(0);
+
+ const nextStepDialog = document.createElement('dialog');
+ nextStepDialog.id = 'manualNextStep';
+ nextStepDialog.setAttribute('aria-labelledby', 'manualNextStepTitle');
+ nextStepDialog.innerHTML = '<div class="dialog-body"><h2 id="manualNextStepTitle"></h2><form method="dialog" class="manual-step-actions"><button type="submit" value="stay" class="plain">Stay here</button><button type="submit" value="continue" class="primary">Continue</button></form></div>';
+ document.body.append(nextStepDialog);
+ let nextIndex = 1;
+ const prompts = ['Sound ready. Move on to rhythm and melody?', 'Arrangement ready. Move on to listen and save?'];
+ ['Finish choosing sound', 'Finish arranging'].forEach((label, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'primary manual-step-complete';
+  button.textContent = label;
+  button.addEventListener('click', () => {
+   nextIndex = index + 1;
+   nextStepDialog.returnValue = '';
+   q('#manualNextStepTitle').textContent = prompts[index];
+   nextStepDialog.showModal();
+  });
+  (index === 0 ? q('.sound-panel') : composition).append(button);
+ });
+ nextStepDialog.addEventListener('close', () => {
+  if (nextStepDialog.returnValue !== 'continue') return;
+  showStep(nextIndex);
+  stepButtons[nextIndex].focus();
+ });
  const soundTitle=document.createElement('h2');soundTitle.className='step-title';soundTitle.textContent='1 · Choose a sound';source.querySelector('b').replaceWith(soundTitle);
  const voice=q('#voicePicker');source.querySelector('.source-actions').after(voice);
  const instrument=q('#instrumentPicker');source.append(instrument);

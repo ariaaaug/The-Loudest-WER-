@@ -279,7 +279,7 @@ function drawScene(){const c=$('#landscape'),x=c.getContext('2d'),scene=$('#scen
  // skyline/clouds
  for(const [a,b] of [[12,58],[94,73],[184,42],[330,69]]){rect(a,b,43,7,'#e6b6a3');rect(a+8,b-6,19,8,'#e6b6a3');rect(a+24,b-4,12,6,'#e6b6a3');rect(a+6,b+7,31,4,'#ecc4aa')}if(scene==='sunset'){rect(0,213,640,51,'#607d70');for(let i=0;i<22;i++){const a=i*31;rect(a,203+(i*11%21),30,16,'#506d68');rect(a+8,197+(i*7%18),14,20,'#6b806d')}rect(0,260,640,80,'#c39873');rect(0,263,640,4,'#f1c493');for(let i=0;i<6;i++){rect(23+i*108,277,43,4,'#e7c598');rect(44+i*91,295,48,4,'#e7c598')}for(const a of [75,560]){rect(a,178,3,81,'#594c67');rect(a-5,166,13,14,'#ffe29b')}}
 }
-function loadBackground(){const image=$('#sceneArt'),canvas=$('#landscape'),scene=stageScenes[$('#sceneSelect').value]||sharedScenes[0];if(!scene)return;image.classList.remove('loaded');canvas.hidden=false;image.onload=()=>{image.classList.add('loaded');canvas.hidden=true};image.onerror=()=>{image.classList.remove('loaded');canvas.hidden=false};image.alt=`${scene.name} pixel music stage · ${scene.zh}`;$('#sceneLabel').textContent=`✦ ${scene.name.toUpperCase()}${scene.zh?` · ${scene.zh}`:''}`;image.src=scene.src;if(image.complete&&image.naturalWidth)image.onload()}
+function loadBackground(){const image=$('#sceneArt'),canvas=$('#landscape'),scene=stageScenes[$('#sceneSelect').value]||sharedScenes[0];if(!scene)return;image.classList.remove('loaded');canvas.hidden=false;image.onload=()=>{image.classList.add('loaded');canvas.hidden=true;};image.onerror=()=>{image.classList.remove('loaded');canvas.hidden=false;surround.hidden=true};image.alt=`${scene.name} pixel music stage · ${scene.zh}`;$('#sceneLabel').textContent=`✦ ${scene.name.toUpperCase()}${scene.zh?` · ${scene.zh}`:''}`;image.src=scene.src;if(image.complete&&image.naturalWidth)image.onload()}
 function applyTemplate(i){currentTemplate=i;const t=templates[i];songLength=1;phrasePage=0;$('#tempo').value=t.tempo;pets.forEach(p=>{p.steps=(t.steps[p.id]||[0,8]).slice();p.clipRepeats=1;p.notes={};p.muted=false});render();setStudioHint('Press Play together to hear this mood');notify(`${t.name} is ready · ${t.name}`)}
 $('#play').addEventListener('click',togglePlay);$('#stop').addEventListener('click',async()=>{playing=false;clearTimeout(timer);stopWave();pauseAiSong();if(context?.state==='running')await context.suspend();loop=0;beat=-1;startTime=0;render();notify('Playback stopped')});
 let suppressedPetClick=null;
@@ -510,6 +510,36 @@ document.querySelector('#loopPlayback').addEventListener('change',e=>{
  loopPlayback=e.target.checked;
  notify(loopPlayback?'Loop on':'Play once');
 });
+const localGenerationHint = 'Open the Studio at http://127.0.0.1:8766/studio.html to generate music.';
+if (location.protocol === 'file:') $('#aiSongStatus').textContent = localGenerationHint;
+
+async function requestGeneratedAudio(path, payload) {
+ if (location.protocol === 'file:') throw new Error(localGenerationHint);
+ let response;
+ try {
+  response = await fetch(path, {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(payload)
+  });
+ } catch {
+  throw new Error('Could not reach the generation server. Check your connection and try again.');
+ }
+
+ switch (response.status) {
+  case 404:
+  case 405: throw new Error('This preview has no generation server. Open the Studio through its local server or deployed site.');
+  case 503: throw new Error('Generation is unavailable. Check the server configuration.');
+  case 429: throw new Error('Generation limit reached. Try again later.');
+  case 502: throw new Error('ElevenLabs could not generate audio. Try again later.');
+ }
+ if (!response.ok) throw new Error('Generation unavailable');
+ if (!response.headers.get('Content-Type')?.startsWith('audio/')) {
+  throw new Error('The generation server did not return audio.');
+ }
+ return response;
+}
+
 let pendingAiSample=null;
 document.querySelector('#generateAiSample').addEventListener('click',async()=>{
  const button=document.querySelector('#generateAiSample'),status=document.querySelector('#aiSampleStatus');
@@ -520,8 +550,7 @@ document.querySelector('#generateAiSample').addEventListener('click',async()=>{
  pendingAiSample=null;useButton.hidden=true;
  button.disabled=true;status.textContent='Generating a short sample……';
  try{
-  const response=await fetch(speech?'/api/generate-speech':'/api/generate-sample',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:idea})});
-  if(!response.ok)throw new Error(response.status===503?'API key is not configured · API':'Generation unavailable');
+  const response = await requestGeneratedAudio(speech ? '/api/generate-speech' : '/api/generate-sample', { text: idea });
   context ||= new(window.AudioContext||window.webkitAudioContext)();
   await context.resume();
   const buffer=await context.decodeAudioData(await response.arrayBuffer());
@@ -544,8 +573,11 @@ $('#generateAiSong').addEventListener('click',async()=>{
  if(idea.length<8){status.textContent='Describe the song in a little more detail';return}
  button.disabled=true;status.textContent='Composing a full song……';
  try{
-  const response=await fetch('/api/generate-song',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:idea,duration_ms:Number($('#aiSongDuration').value),instrumental:$('#aiSongInstrumental').checked})});
-  if(!response.ok)throw new Error(response.status===503?'API key is not configured · API':'Song generation unavailable');
+  const response = await requestGeneratedAudio('/api/generate-song', {
+   text: idea,
+   duration_ms: Number($('#aiSongDuration').value),
+   instrumental: $('#aiSongInstrumental').checked
+  });
   const blob=await response.blob();
   aiSongData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)});
   pauseAiSong();aiSongRange={start:0,end:0};aiSongVolume=70;showAiSong();
