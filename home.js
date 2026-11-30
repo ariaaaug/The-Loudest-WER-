@@ -1,4 +1,25 @@
 const $ = selector => document.querySelector(selector);
+const startLink = $('.room-guide-start');
+let openingPets = false;
+startLink.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !startLink.animate) return;
+
+  event.preventDefault();
+  if (openingPets) return;
+  openingPets = true;
+
+  const animation = startLink.animate(
+    [{ scale: 1 }, { scale: 1.06 }],
+    { duration: 150, easing: 'ease-out', fill: 'forwards' }
+  );
+  const openPets = () => window.location.assign(startLink.href);
+  animation.finished.then(openPets, openPets);
+});
+window.addEventListener('pageshow', () => {
+  openingPets = false;
+  startLink.getAnimations?.().forEach(animation => animation.cancel());
+});
 const scene=$('.room-scene'), layoutItems=[...document.querySelectorAll('.room-pet')], layoutKey='loudestwer.homeLayout.v2';
 const layoutId=item=>item.dataset.roomPet;
 function readLayout(){try{return JSON.parse(localStorage.getItem(layoutKey))||{};}catch{return {};}}

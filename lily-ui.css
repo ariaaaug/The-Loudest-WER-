@@ -128,7 +128,6 @@ body.home-page .room-scene .room-guide {
   pointer-events: auto;
 }
 
-.room-guide-start:hover,
 .room-guide-start:focus-visible {
   text-decoration: underline;
 }
