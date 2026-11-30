@@ -172,6 +172,8 @@
 }
 
 .studio-stage-band {
+  display: grid;
+  row-gap: 32px;
   margin-top: 14px;
   padding: 12px 16px;
   background: #2d203b;
@@ -184,13 +186,13 @@
 }
 
 .studio-stage-band .studio-pet-library {
-  margin-bottom: 0;
-  padding-bottom: 0;
+  margin: 0;
+  padding: 0;
   border-bottom: 0;
 }
 
 .studio-stage-band > .ai-performer-details {
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .ai-pet-music-heading {
