@@ -273,3 +273,11 @@
   width: 100%;
   min-width: 0;
 }
+
+.studio-stage-band .studio-pet-library > p,
+.studio-stage-band #aiVoiceFeedback {
+  margin: 8px 0;
+  color: #c2a8ce;
+  font-size: 11px;
+  line-height: 1.5;
+}

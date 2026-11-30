@@ -7,12 +7,18 @@
   const mixerSwitcher = document.querySelector('#mixerPetSwitcher');
   const aiTools = document.querySelector('#studioOwnedPetsTools');
   function placeShelf() {
-    if (document.body.dataset.studioView === 'ai') aiTools.append(shelf);
-    else mixerSwitcher.before(shelf);
+    if (document.body.dataset.studioView === 'ai') {
+      aiTools.append(shelf);
+      list.after(hint);
+    } else {
+      mixerSwitcher.before(shelf);
+      list.before(hint);
+    }
   }
   window.addEventListener('hashchange', placeShelf);
-  placeShelf();
   const list = shelf.querySelector('.pet-library-list');
+  const hint = shelf.querySelector('p');
+  placeShelf();
   let owned = [];
 
   function refresh() {
