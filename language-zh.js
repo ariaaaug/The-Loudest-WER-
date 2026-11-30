@@ -37,6 +37,8 @@ window.WERChinese = {
   "PHOTO + VOICE": "照片与声音",
   "Your pixel preview appears here.": "像素预览会显示在这里。",
   "Pet name": "宠物名字",
+  "Drag a photo into this box or choose a file.": "将照片拖到此框，或点击选择文件。",
+  "Please drop an image file.": "请拖入图片文件。",
   "Upload a photo": "上传照片",
   "PNG / JPG · stays in this browser": "PNG / JPG · 仅保存在此浏览器",
   "Palette": "色板",

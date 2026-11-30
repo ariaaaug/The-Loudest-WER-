@@ -37,6 +37,8 @@ window.WERTraditional = {
   "PHOTO + VOICE": "照片與聲音",
   "Your pixel preview appears here.": "像素預覽會顯示在這裡。",
   "Pet name": "寵物名字",
+  "Drag a photo into this box or choose a file.": "將相片拖到此框，或點選檔案。",
+  "Please drop an image file.": "請拖入圖片檔案。",
   "Upload a photo": "上載相片",
   "PNG / JPG · stays in this browser": "PNG / JPG · 僅儲存在此瀏覽器",
   "Palette": "色板",
