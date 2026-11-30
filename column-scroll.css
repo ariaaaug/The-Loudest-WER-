@@ -139,12 +139,12 @@
   }
 
   .studio-page[data-studio-view="manual"] .manual-stage-dock {
-    grid-row: 1 / span 2;
+    grid-row: 1;
   }
 
-  .studio-page[data-studio-view="manual"] #petMixer,
-  .studio-page[data-studio-view="manual"] .left-column > .bottom-row {
+  .studio-page[data-studio-view="manual"] #petMixer {
     grid-column: 2;
+    grid-row: 1;
     min-width: 0;
   }
 }
