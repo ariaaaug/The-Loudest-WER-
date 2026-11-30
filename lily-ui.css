@@ -76,3 +76,49 @@ body.home-page .home-lower{display:none!important}
 .mixer-pet-switcher .mixer-pet-remove{padding:4px 9px;min-width:30px;justify-content:center;color:#ffc3d8;background:#42263f;font-size:20px}
 .mixer-pet-switcher .mixer-pet-remove:disabled{opacity:.35;cursor:not-allowed}
 .surprise span{display:block;font-size:11px;line-height:1.5;white-space:normal}
+
+/* Align the guide with the display drawn into the room artwork. */
+body.home-page .room-scene .room-guide {
+  inset: 36.6% auto auto 34.9%;
+  box-sizing: border-box;
+  width: 19.5%;
+  height: 20.2%;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 2px;
+  text-align: center;
+  background: #241735a8;
+  border: 0;
+}
+
+.room-guide-intro > span {
+  color: #ffc891;
+  font: 700 clamp(6px, .7vw, 10px) 'Courier New', monospace;
+}
+
+.home-page .room-guide .room-guide-title {
+  margin: 0;
+  font-size: clamp(7px, 1.2vw, 20px);
+}
+
+.home-page .room-guide > p {
+  font-size: clamp(6px, .9vw, 12px);
+}
+
+.room-guide-start {
+  display: block;
+  padding: 3px 0;
+  color: #fff0d6;
+  font-size: clamp(8px, 1.45vw, 23px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  text-shadow: 0 0 4px #ffd995, 0 0 12px #ff9761;
+  pointer-events: auto;
+}
+
+.room-guide-start:hover,
+.room-guide-start:focus-visible {
+  text-decoration: underline;
+}

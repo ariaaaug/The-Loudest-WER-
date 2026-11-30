@@ -13,6 +13,7 @@ window.WERChinese = {
   "SUNSET": "黄昏",
   "MOOD": "氛围",
   "WELCOME TO WER!": "欢迎来到 WER！",
+  "Click to start creating": "点击以开始创作",
   "Open Music Studio": "打开音乐工作室",
   "Choose a pet. Add a sound.": "选一只宠物，加一种声音。",
   "Make music together.": "一起做音乐。",
