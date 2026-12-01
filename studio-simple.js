@@ -57,10 +57,26 @@
  clipDetails.innerHTML='<summary>Trim your sound</summary>';clipDetails.append(q('#clipEditor'));source.append(clipDetails);
  // Keep volume visible; additional sound controls are optional.
  const more=document.createElement('details');more.className='sound-details more-sound';more.innerHTML='<summary>More sound settings</summary>';
- for(const id of ['pitch','toneStrength'])more.append(q('#'+id).closest('.control'));
- const effect=q('.effect-panel');effect.hidden=false;more.append(effect);
+ for(const id of ['pitch'])more.append(q('#'+id).closest('.control'));
+ // Retain the original field for saved songs and engine listeners, outside the visible UI.
+ q('#toneStrength').closest('.control').hidden=true;
+ // Keep saved echo values and engine bindings; omit this optional effect from the UI.
+ const effect=q('.effect-panel');effect.hidden=true;
  q('.sound-panel').append(more);q('.editor-tabs').hidden=true;
  composition.insertAdjacentHTML('afterbegin','<div class="pattern-heading"><h2>2 · Make a pattern</h2><p id="patternHint">Choose when your pet sounds.</p></div>');
+ // Reuse the original controls and their listeners inside optional arrangement settings.
+ const arrangementSettings=document.createElement('details');
+ arrangementSettings.className='sound-details arrangement-settings';
+ arrangementSettings.innerHTML='<summary>More settings</summary><div class="arrangement-settings-fields"></div>';
+ const settingsFields=arrangementSettings.querySelector('div');
+ const tempoControl=q('#tempo').closest('label');
+ tempoControl.querySelector('span').textContent='Speed';
+ tempoControl.insertAdjacentHTML('beforeend','<small class="setting-help">How fast the beats play.</small>');
+ const meterControl=q('#meter').closest('label');
+ meterControl.childNodes[0].textContent='Time signature ';
+ meterControl.insertAdjacentHTML('beforeend','<small class="setting-help">4/4 counts in fours; 3/4 counts in threes.</small>');
+ settingsFields.append(tempoControl,meterControl);
+ composition.querySelector('.pattern-heading').after(arrangementSettings);
  q('.band-section h3').childNodes[0].textContent='Pet rhythm ';
  const count=q('#petCount');count.hidden=true;
  const actions=document.createElement('div');actions.className='rhythm-actions';
