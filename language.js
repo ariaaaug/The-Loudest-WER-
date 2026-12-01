@@ -36,6 +36,14 @@
 
   function phrase(source) {
     const words = dictionaries[language];
+    const traditional = language === 'zh-Hant';
+    const saving = source.match(/^Saving pet (\d+) \/ (\d+)…$/);
+    if (saving) return (traditional ? '正在儲存寵物 ' : '正在保存宠物 ') + saving[1] + ' / ' + saving[2] + '…';
+    const savedPets = source.match(/^(\d+) pets saved to your account\. Save again after further edits\. Local deletions do not delete cloud copies\.$/);
+    if (savedPets) return savedPets[1] + (traditional ? ' 隻寵物已儲存至帳號。修改後請再次儲存。刪除本機寵物不會刪除雲端副本。' : ' 只宠物已保存到账号。修改后请再次保存。删除本地宠物不会删除云端副本。');
+    const restoredPets = source.match(/^(\d+) pets restored\. Select a pet and choose Edit to continue\.$/);
+    if (restoredPets) return restoredPets[1] + (traditional ? ' 隻寵物已還原。選取寵物並點擊「編輯」即可繼續。' : ' 只宠物已恢复。选中宠物并点击「编辑」即可继续。');
+
     if (words.has(source)) return words.get(source);
     const parts = source.match(/^([^a-zA-Z0-9]*)([a-zA-Z].*?)([ ↗→✓]*)$/u);
     if (parts && words.has(parts[2])) return parts[1] + words.get(parts[2]) + parts[3];
