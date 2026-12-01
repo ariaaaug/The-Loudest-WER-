@@ -114,7 +114,7 @@ function renderOwned(){
 }
 function renderAdoption(){
   const owned=WERStore.getOwned();
-  $('#adoptionPets').innerHTML=WERStore.getCatalogPets().map(p=>`<article class="adoption-card ${p.theme||''}"><div class="adoption-art"><img src="${p.image||`assets/pets/${p.asset||p.id}.png`}" alt=""><span>${p.emoji||'✦'}</span></div><div class="adoption-copy"><small>PIXEL PETS</small><h3>${esc(p.name)}</h3><p>${esc(p.role||'A little friend')}<br></p><button class="${owned.includes(p.id)?'soft':'primary'}" data-adopt="${esc(p.id)}" ${owned.includes(p.id)?'disabled':''}>${owned.includes(p.id)?'Adopted ✓':'Adopt'}</button></div></article>`).join('');
+  $('#adoptionPets').innerHTML=WERStore.getCatalogPets().map(p=>`<article class="adoption-card ${p.theme||''}"><div class="adoption-art"><img src="${p.image||`assets/pets/${p.asset||p.id}.png`}" alt=""><span>${p.emoji||'✦'}</span></div><div class="adoption-copy"><small>PIXEL PETS</small><div class="adoption-name"><h3>${esc(p.name)}</h3><button type="button" class="adoption-preview" data-preview-pet="${esc(p.id)}" aria-label="Play preset sound" title="Play preset sound" aria-pressed="false"><span aria-hidden="true">▶</span></button></div><p>${esc(p.role||'A little friend')}<br></p><button class="${owned.includes(p.id)?'soft':'primary'}" data-adopt="${esc(p.id)}" ${owned.includes(p.id)?'disabled':''}>${owned.includes(p.id)?'Adopted ✓':'Adopt'}</button></div></article>`).join('');
 }
 function resetPetForm(){
   editingPet=null;editingPetId='';pixelPortrait='';photoImage=null;photoChanged=false;
